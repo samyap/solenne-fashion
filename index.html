@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOLENNE | Modern Everyday Fashion in Malaysia · Dresses, Linen & Modest Wear</title>
-<meta name="description" content="SOLENNE: effortless modern wear for Malaysian days. Linen dresses, blouses, wide pants and modern kurung sets in small batches. Order on WhatsApp.">
+<meta name="description" content="SOLENNE: effortless modern wear for Malaysian days. Linen dresses, blouses, wide pants, modern kurung sets and everyday innerwear in small batches. Order on WhatsApp.">
 <meta property="og:title" content="SOLENNE — Effortless modern wear">
 <meta property="og:description" content="Linen dresses, blouses, wide pants and modern kurung sets. Order on WhatsApp.">
 <meta property="og:image" content="img/hero.jpg">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ClothingStore","name":"SOLENNE","description":"Modern everyday fashion: linen dresses, blouses, wide pants and modern kurung sets.","areaServed":"Malaysia","priceRange":"RM69 - RM169","telephone":"+60146551155"}
+{"@context":"https://schema.org","@type":"ClothingStore","name":"SOLENNE","description":"Modern everyday fashion: linen dresses, blouses, wide pants and modern kurung sets.","areaServed":"Malaysia","priceRange":"RM39 - RM169","telephone":"+60146551155"}
 </script>
 <style>
 :root{--paper:#f5f0e8;--sand:#ebe3d6;--ink:#1d1b19;--muted:#7a7268;--line:#d9cfc0;--clay:#b5714f;--olive:#6f7559}
@@ -116,13 +116,14 @@ header.solid{background:rgba(245,240,232,.9);backdrop-filter:blur(12px);border-c
 
 /* 5. CATEGORIES — parallax frames */
 .cats{padding:60px 0 120px}
-.cats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cats .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .cat{position:relative;display:block;aspect-ratio:3/4.4;border-radius:3px;overflow:hidden}
 .cat .ph{position:absolute;left:0;right:0;top:-12%;height:124%}
 .cat .lbl{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.45))}
 .cat .lbl b{font-family:'Italiana',serif;font-weight:400;font-size:2rem;display:block;line-height:1}
 .cat .lbl span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
 .cat:nth-child(even){margin-top:70px}
+.cat .lbl b{font-size:1.7rem}
 
 /* 6. ABOUT — scrubbed clip reveal */
 .about{padding:40px 0 130px}
@@ -262,6 +263,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   .look .stage{position:relative;top:0;height:100%}
   .look .story{min-height:70vh;justify-content:flex-end;padding-bottom:8vh}
   .cats .grid{grid-template-columns:1fr 1fr}.cat:nth-child(even){margin-top:40px}
+  .cat:last-child{grid-column:1/-1;aspect-ratio:16/10}
   .perks{grid-template-columns:1fr}
   .box{grid-template-columns:1fr}.box .ph{aspect-ratio:4/3}
   .hero .window{clip-path:inset(20% 18% 22% 18% round 200px 200px 0 0)}
@@ -382,6 +384,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
       <a class="cat rv" href="#shop" data-cat="Tops"><div class="ph" style="--tone:#ead6d0"><img src="img/cat-tops.jpg" alt="Tops and blouses" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Tops</b><span>From RM69</span></div></a>
       <a class="cat rv" href="#shop" data-cat="Bottoms"><div class="ph" style="--tone:#b9b4aa"><img src="img/cat-bottoms.jpg" alt="Skirts and pants" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Bottoms</b><span>From RM89</span></div></a>
       <a class="cat rv" href="#shop" data-cat="Modest"><div class="ph" style="--tone:#c3cfbf"><img src="img/cat-modest.jpg" alt="Modest wear" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Modest</b><span>From RM169</span></div></a>
+      <a class="cat rv" href="#shop" data-cat="Innerwear"><div class="ph" style="--tone:#e3cbbb"><img src="img/cat-innerwear.jpg" alt="Innerwear" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Innerwear</b><span>From RM39</span></div></a>
     </div>
   </div>
 </section>
@@ -459,17 +462,21 @@ const PRODUCTS = [
   {n:'Hana Pleated Wide Pants', c:'Bottoms', p:99, img:'p5', tone:'#b9b4aa', cols:['Stone','Black','Olive'], d:'High-waisted wide-leg pants with front pleats and a flattering, fluid drape.'},
   {n:'Liya Puff-Sleeve Blouse', c:'Tops', p:69, img:'p6', tone:'#ecd8d2', tag:'Best Seller', cols:['Blush','White','Butter'], d:'A cotton blouse with soft puff sleeves and covered buttons. Easy to dress up or down.'},
   {n:'Dara Knit Cardigan', c:'Tops', p:109, img:'p7', tone:'#d3b89c', cols:['Camel','Cream','Grey'], d:'A fine-knit cardigan for air-conditioned offices, cinemas and evening dinners.'},
-  {n:'Esme Slip Dress', c:'Dresses', p:119, img:'p8', tone:'#2f2c29', cols:['Black','Espresso','Emerald'], d:'A bias-cut satin slip dress with adjustable straps. Layer it or wear it on its own.'}
+  {n:'Esme Slip Dress', c:'Dresses', p:119, img:'p8', tone:'#2f2c29', cols:['Black','Espresso','Emerald'], d:'A bias-cut satin slip dress with adjustable straps. Layer it or wear it on its own.'},
+  {n:'Suri Seamless Bralette', c:'Innerwear', p:49, img:'p9', tone:'#e3c9b8', tag:'New', cols:['Nude','Black','Mocha'], d:'A wire-free seamless bralette with removable pads and soft wide straps. Smooth under thin tops.'},
+  {n:'Mira Cotton Brief (3-pack)', c:'Innerwear', p:39, img:'p10', tone:'#efe3d6', cols:['Nude','Black','White'], d:'Breathable cotton briefs with a soft waistband and full coverage, in a pack of three.'},
+  {n:'Nia Seamless No-Show Panty (5-pack)', c:'Innerwear', p:59, img:'p11', tone:'#d9b9a7', tag:'Best Value', cols:['Nude','Mocha','Black'], d:'Laser-cut seamless panties that disappear under satin and linen. Pack of five.'},
+  {n:'Lia Modal Camisole', c:'Innerwear', p:45, img:'p12', tone:'#e6ddd2', cols:['Cream','Black','Mocha'], d:'A soft modal camisole with adjustable straps, for layering under sheer blouses and shirts.'},
 ];
 const SIZES = ['XS','S','M','L','XL'];
-const SWATCH = {Oat:'#d9c7a8',Sage:'#a9b8a0',Black:'#1d1b19',Lilac:'#c8b6d8',Champagne:'#e8d6b5','Dusty Rose':'#d6a9a3',Navy:'#2c3550',White:'#f7f5f0',Sky:'#b8cfe0',Stone:'#b5afa5',Olive:'#7a7d5a',Blush:'#ecc8c0',Butter:'#f1e1a6',Camel:'#c19a6b',Cream:'#efe6d4',Grey:'#a4a29e',Espresso:'#4a3426',Emerald:'#2f6b55'};
-PRODUCTS.forEach((p, i) => { p.id = i; p.order = [3,6,1,7,4,0,5,2][i]; });
+const SWATCH = {Nude:'#e2c4ae',Mocha:'#8b6a55',Oat:'#d9c7a8',Sage:'#a9b8a0',Black:'#1d1b19',Lilac:'#c8b6d8',Champagne:'#e8d6b5','Dusty Rose':'#d6a9a3',Navy:'#2c3550',White:'#f7f5f0',Sky:'#b8cfe0',Stone:'#b5afa5',Olive:'#7a7d5a',Blush:'#ecc8c0',Butter:'#f1e1a6',Camel:'#c19a6b',Cream:'#efe6d4',Grey:'#a4a29e',Espresso:'#4a3426',Emerald:'#2f6b55'};
+PRODUCTS.forEach((p, i) => { p.id = i; p.order = [3,6,1,7,4,0,5,2,8,9,10,11][i] ?? i; });
 const waURL = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('.wa-link').forEach(a => a.href = waURL("Hi SOLENNE, I'd like to ask about your clothes."));
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // products into the arrivals track
-document.getElementById('arrEnd').insertAdjacentHTML('beforebegin', PRODUCTS.map((p, i) => `
+document.getElementById('arrEnd').insertAdjacentHTML('beforebegin', PRODUCTS.slice(0, 8).map((p, i) => `
   <article class="prod" data-i="${i}" tabindex="0" role="button" aria-label="${p.n}, RM${p.p}">
     <div class="ph" style="--tone:${p.tone}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" onerror="this.classList.add('miss')"><div class="mono" ${p.tone === '#2f2c29' ? 'style="color:rgba(255,255,255,.25)"' : ''}>${p.n.split(' ')[0]}</div><span class="quick">Quick view</span></div>
     <div class="meta"><div><h3>${p.n}</h3><small>${p.c} · ${p.cols.length} colours</small></div><div class="price">RM${p.p}</div></div>
@@ -499,7 +506,7 @@ document.getElementById('madd').onclick = () => { const p = PRODUCTS[cur]; addTo
 
 
 // ===== SHOP: sidebar filters + product grid =====
-const grid = document.getElementById('pgrid'), CATS = ['All', 'Dresses', 'Tops', 'Bottoms', 'Modest'];
+const grid = document.getElementById('pgrid'), CATS = ['All', 'Dresses', 'Tops', 'Bottoms', 'Modest', 'Innerwear'];
 let fCat = 'All', fPrice = 'all', fSort = 'featured';
 grid.innerHTML = PRODUCTS.map(p => `
   <article class="card rv" data-i="${p.id}" tabindex="0" aria-label="${p.n}, RM${p.p}">
