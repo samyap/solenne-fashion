@@ -225,6 +225,42 @@ footer a:hover{color:var(--paper)}
   .bagbtn span{display:none}
 }
 
+
+/* AI try-on (demo) */
+.trybtn{background:linear-gradient(135deg,#f4e7da,#e9d6e4);border-color:transparent}
+.trybtn small{font-size:.6rem;letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:2px 7px;border-radius:999px}
+.tryon{z-index:110}
+.tbox{background:var(--paper);width:min(480px,100%);max-height:94vh;overflow:auto;position:relative;padding:44px 30px 30px;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.demo-flag{position:absolute;top:0;left:0;right:0;background:var(--clay);color:#fff;font-size:.66rem;letter-spacing:.18em;text-align:center;padding:6px}
+.tbox .x{position:absolute;top:34px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);font-size:1rem;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.tstep{display:none}.tstep.on{display:block}
+.tstep h3{font-size:2.4rem;margin:6px 0 10px}
+.tstep>p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed var(--line);padding:26px;cursor:pointer;text-align:center;transition:border-color .3s,background .3s;background-size:cover;background-position:center}
+.drop:hover{border-color:var(--ink)}
+.drop .dico{font-size:1.6rem}.drop small{color:var(--muted)}
+.drop.has{height:300px;border-style:solid;justify-content:flex-end;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.drop.has .dico,.drop.has small{display:none}
+.link{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:.85rem;margin:10px 0 14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.consent input{margin-top:3px;accent-color:var(--ink)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.scan{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.scan img{width:100%;height:100%;object-fit:cover;filter:saturate(.7)}
+.beam{position:absolute;left:0;right:0;height:22%;background:linear-gradient(transparent,rgba(181,113,79,.45),transparent);animation:beam 1.4s ease-in-out infinite;top:-22%}
+@keyframes beam{to{top:100%}}
+.tmsg{text-align:center;margin:16px 0 10px;font-size:.92rem}
+.tbar{height:3px;background:var(--line)}.tbar i{display:block;height:100%;background:var(--clay);width:0;transition:width .3s}
+.ba{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand);user-select:none}
+.ba>img,.before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.before{position:absolute;inset:0;clip-path:inset(0 50% 0 0);border-right:2px solid #fff}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba::after{content:"⇆";position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1rem;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ba .lbl{position:absolute;top:12px;background:rgba(29,27,25,.7);color:#fff;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;pointer-events:none}
+.ba .lbl.l{left:12px}.ba .lbl.r{right:12px}
+.tnote{font-size:.82rem;color:var(--muted);margin:14px 0 16px;line-height:1.5}
+.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tbtns .btn{justify-content:center;padding:14px 10px}
+
 /* reveal on scroll */
 .fx .rv{opacity:0;transform:translateY(40px)}
 
@@ -432,6 +468,38 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   </aside>
 </div>
 
+<div class="modal tryon" id="tryon" role="dialog" aria-modal="true" aria-labelledby="tt">
+  <div class="tbox">
+    <button class="x" id="tx" aria-label="Close">✕</button>
+    <div class="demo-flag">DEMO · no photo is uploaded or generated</div>
+    <div class="tstep on" id="t1">
+      <div class="eyebrow">AI Virtual Try-On</div>
+      <h3 class="disp" id="tt">See it on you</h3>
+      <p>Upload a full-body photo, standing straight, facing the camera. We'll show you wearing <b id="tprod"></b>.</p>
+      <label class="drop" id="drop"><input type="file" id="tfile" accept="image/*" hidden>
+        <span class="dico">⇪</span><b>Upload or take a photo</b><small>JPG or PNG · full body · good light</small></label>
+      <button class="link" id="tsample">or use a sample photo</button>
+      <label class="consent"><input type="checkbox" id="tcons"> I am the person in this photo and agree to its use for this try-on only.</label>
+      <button class="btn dark" id="tgo" disabled style="width:100%;justify-content:center">Generate try-on</button>
+    </div>
+    <div class="tstep" id="t2">
+      <div class="scan"><img id="tscanimg" alt="Your photo"><i class="beam"></i></div>
+      <p class="tmsg" id="tmsg">Detecting your pose…</p>
+      <div class="tbar"><i id="tbar"></i></div>
+    </div>
+    <div class="tstep" id="t3">
+      <div class="ba" id="ba">
+        <img id="tafter" alt="Try-on preview">
+        <div class="before" id="tbefore"><img id="tbeforeimg" alt="Your photo"></div>
+        <input type="range" id="tslide" min="0" max="100" value="50" aria-label="Compare before and after">
+        <span class="lbl l">You</span><span class="lbl r">Wearing it</span>
+      </div>
+      <p class="tnote"><b>This is a demo.</b> The right side shows our model photo. With AI try-on switched on, it shows <i>your</i> photo wearing this piece, in about 5–10 seconds. Actual fit and colour may vary.</p>
+      <div class="tbtns"><button class="btn dark" id="tadd">Add to bag</button><button class="btn" id="tagain">Try another piece</button></div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box">
     <button class="x" id="mx" aria-label="Close">✕</button>
@@ -443,6 +511,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
       <label>Size</label><div class="opts" id="msize"></div>
       <label>Quantity</label><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div>
       <button class="btn dark" id="madd" style="justify-content:center;margin-top:10px">Add to bag</button>
+      <button class="btn trybtn" id="mtry" style="justify-content:center">✦ Try it on with AI <small>Demo</small></button>
       <button class="btn" id="morder" style="justify-content:center">Order this now on WhatsApp</button>
       <p class="note">We'll confirm stock, delivery and payment on WhatsApp.</p>
     </div>
@@ -494,12 +563,13 @@ function openP(i) {
   document.getElementById('mcat').textContent = p.c; document.getElementById('mt').textContent = p.n; document.getElementById('mp').textContent = 'RM' + p.p; document.getElementById('md').textContent = p.d;
   opts(document.getElementById('mcol'), p.cols, 0, v => col = v); opts(document.getElementById('msize'), SIZES, 2, v => size = v);
   document.getElementById('qv').textContent = 1; modal.classList.add('on'); document.body.style.overflow = 'hidden';
+  document.getElementById('mtry').hidden = p.c === 'Innerwear';
 }
 function closeP() { modal.classList.remove('on'); document.body.style.overflow = ''; }
 document.getElementById('qm').onclick = () => { qty = Math.max(1, qty - 1); document.getElementById('qv').textContent = qty; };
 document.getElementById('qp').onclick = () => { qty = Math.min(10, qty + 1); document.getElementById('qv').textContent = qty; };
 document.getElementById('mx').onclick = closeP; modal.addEventListener('click', e => { if (e.target === modal) closeP(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeP(); closeBag(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeP(); closeBag(); closeTry(); } });
 document.getElementById('morder').onclick = () => { const p = PRODUCTS[cur];
   window.open(waURL(`Hi SOLENNE, I'd like to order:\n• ${p.n}\n• Colour: ${p.cols[col]}\n• Size: ${SIZES[size]}\n• Quantity: ${qty}\n• Price: RM${p.p * qty}`), '_blank', 'noopener'); };
 document.addEventListener('click', e => { if (e.target.closest('.modal,.drawer,.side')) return; const t = e.target.closest('.prod,.card,[data-i]'); if (t) openP(+t.dataset.i); });
@@ -564,6 +634,38 @@ document.getElementById('checkout').onclick = () => { if (!bag.length) return;
   const sub = bag.reduce((a, x) => a + x.qty * PRODUCTS[x.id].p, 0);
   window.open(waURL(`Hi SOLENNE, I'd like to order:\n${lines.join('\n')}\nSubtotal: RM${sub}\n\nName:\nDelivery address:`), '_blank', 'noopener'); };
 drawBag();
+
+
+// ===== AI TRY-ON (DEMO): runs only in this browser; nothing is uploaded or generated =====
+const tryon = document.getElementById('tryon'), tfile = document.getElementById('tfile'), drop = document.getElementById('drop'), tgo = document.getElementById('tgo'), tcons = document.getElementById('tcons');
+let tPhoto = null;
+const tStep = n => ['t1', 't2', 't3'].forEach((id, i) => document.getElementById(id).classList.toggle('on', i === n - 1));
+const tReady = () => { tgo.disabled = !(tPhoto && tcons.checked); };
+function openTry() {
+  const p = PRODUCTS[cur]; document.getElementById('tprod').textContent = p.n;
+  tStep(1); tryon.classList.add('on'); document.body.style.overflow = 'hidden'; tReady();
+}
+function closeTry() { tryon.classList.remove('on'); if (!modal.classList.contains('on')) document.body.style.overflow = ''; }
+function setPhoto(url) { tPhoto = url; drop.style.backgroundImage = `url("${url}")`; drop.classList.add('has'); drop.querySelector('b').textContent = 'Change photo'; tReady(); }
+tfile.addEventListener('change', () => { const f = tfile.files[0]; if (f) setPhoto(URL.createObjectURL(f)); });
+document.getElementById('tsample').onclick = () => setPhoto('img/p4.jpg');
+tcons.addEventListener('change', tReady);
+document.getElementById('mtry').onclick = () => { closeP(); document.body.style.overflow = 'hidden'; openTry(); };
+document.getElementById('tx').onclick = closeTry;
+tryon.addEventListener('click', e => { if (e.target === tryon) closeTry(); });
+tgo.onclick = () => {
+  const p = PRODUCTS[cur]; document.getElementById('tscanimg').src = tPhoto; tStep(2);
+  const msgs = ['Detecting your pose…', 'Measuring proportions…', 'Fitting ' + p.n + '…', 'Matching light and shadows…'], bar = document.getElementById('tbar'); let k = 0;
+  bar.style.width = '0';
+  const t = setInterval(() => { k++; document.getElementById('tmsg').textContent = msgs[Math.min(k, msgs.length - 1)]; bar.style.width = Math.min(100, k * 26) + '%';
+    if (k >= 4) { clearInterval(t); setTimeout(() => {
+      document.getElementById('tbeforeimg').src = tPhoto; document.getElementById('tafter').src = `img/${p.img}.jpg`;
+      const sl = document.getElementById('tslide'); sl.value = 50; document.getElementById('tbefore').style.clipPath = 'inset(0 50% 0 0)'; document.getElementById('ba').style.setProperty('--pos', '50%');
+      tStep(3); }, 450); } }, 900);
+};
+document.getElementById('tslide').addEventListener('input', e => { const v = e.target.value; document.getElementById('tbefore').style.clipPath = `inset(0 ${100 - v}% 0 0)`; document.getElementById('ba').style.setProperty('--pos', v + '%'); });
+document.getElementById('tadd').onclick = () => { closeTry(); openP(cur); };
+document.getElementById('tagain').onclick = () => { closeTry(); document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); };
 
 // header
 const hdr = document.getElementById('hdr'); addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 40), { passive: true });
