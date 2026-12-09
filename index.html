@@ -229,7 +229,7 @@ footer a:hover{color:var(--paper)}
 /* AI try-on (demo) */
 .trybtn{background:linear-gradient(135deg,#f4e7da,#e9d6e4);border-color:transparent}
 .trybtn small{font-size:.6rem;letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:2px 7px;border-radius:999px}
-.tryon{z-index:110}
+.modal.tryon{z-index:110}
 .tbox{background:var(--paper);width:min(480px,100%);max-height:94vh;overflow:auto;position:relative;padding:44px 30px 30px;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .demo-flag{position:absolute;top:0;left:0;right:0;background:var(--clay);color:#fff;font-size:.66rem;letter-spacing:.18em;text-align:center;padding:6px}
 .tbox .x{position:absolute;top:34px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);font-size:1rem;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12)}
@@ -260,6 +260,62 @@ footer a:hover{color:var(--paper)}
 .ba .lbl.l{left:12px}.ba .lbl.r{right:12px}
 .tnote{font-size:.82rem;color:var(--muted);margin:14px 0 16px;line-height:1.5}
 .tbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tbtns .btn{justify-content:center;padding:14px 10px}
+
+
+/* size guide */
+.szrow{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.szrow label{margin:0}.szrow .link{margin:0;font-size:.78rem}
+.fit{font-size:.82rem;color:var(--olive)}
+.modal.sizes{z-index:115}
+.sbox{background:var(--paper);width:min(560px,100%);max-height:94vh;overflow:auto;position:relative;padding:32px 30px;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.sbox .x,.pbox .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);font-size:1rem;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sbox h3{font-size:2.2rem;margin:4px 0 6px}
+.unit{display:inline-flex;border:1px solid var(--line);margin:14px 0 12px}
+.unit button{background:none;border:0;padding:7px 14px;font-size:.8rem}.unit button.on{background:var(--ink);color:var(--paper)}
+.stable table{width:100%;border-collapse:collapse;font-size:.88rem}
+.stable th,.stable td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+.stable th{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stable td:first-child,.stable th:first-child{text-align:left;font-weight:700}
+.stable tr.hit td{background:#efe5d6}
+.small{font-size:.8rem;color:var(--muted);margin-top:10px}.small a{text-decoration:underline}
+.finder{margin-top:18px;background:var(--sand);padding:14px 16px}
+.finder>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.85rem}
+.finder input{width:90px;padding:8px 10px;border:1px solid var(--line);background:var(--paper);font:inherit}
+.finder span{font-weight:700;color:var(--clay)}
+.howto{margin-top:16px;font-size:.85rem}.howto ul{margin:6px 0 0 18px;color:var(--muted)}
+/* demo checkout */
+.dtag{font-size:.58rem;letter-spacing:.1em;background:var(--clay);color:#fff;padding:2px 7px;border-radius:999px;margin-left:6px}
+.modal.pay{z-index:125}
+.pbox{background:var(--paper);width:min(980px,100%);max-height:96vh;overflow:auto;position:relative;padding:50px 34px 30px;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.pbox .x{top:36px}
+.pstep{display:none}.pstep.on{display:block}
+.pbox h3{font-size:2.6rem;margin-bottom:18px}
+.pgrid2{display:grid;grid-template-columns:1.25fr .9fr;gap:34px;align-items:start}
+.pbox h4{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;margin:22px 0 10px;color:var(--muted)}
+.pbox h4:first-child{margin-top:0}
+.pbox form label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:var(--muted);margin-bottom:10px;flex:1}
+.pbox input:not([type=radio]),.pbox select{padding:11px 12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.92rem;color:var(--ink)}
+.pbox input.bad{border-color:#b3261e}
+.frow{display:flex;gap:12px}
+.ship,.methods{display:grid;gap:8px}
+.m{display:flex !important;flex-direction:row !important;align-items:center;gap:12px !important;border:1px solid var(--line);padding:12px 14px;cursor:pointer;background:#fff;margin:0 !important;color:var(--ink) !important;font-size:.9rem !important}
+.m:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.m input{accent-color:var(--ink)}
+.m span{display:flex;flex-direction:column;flex:1}.m small{color:var(--muted);font-size:.78rem}
+.m .r{margin-left:auto;font-weight:600}
+.sum{background:var(--sand);padding:22px;position:sticky;top:0}
+.sline{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;padding:8px 0;border-bottom:1px solid var(--line)}
+.sline small{display:block;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;font-size:.9rem;margin-top:10px}
+.tot.big{font-size:1.15rem;font-weight:700;border-top:1px solid var(--ink);padding-top:12px;margin:14px 0 16px}
+.err{color:#b3261e;font-size:.82rem;margin-top:10px}
+.spin{width:52px;height:52px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--clay);margin:40px auto 20px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.okmark{width:70px;height:70px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:2rem;margin:20px auto 14px}
+.receipt{max-width:460px;margin:20px auto;background:var(--sand);padding:18px 20px;font-size:.86rem}
+.receipt .tot{font-size:.86rem}
+#p3 .tnote,#p3 .btn{max-width:460px;margin-left:auto;margin-right:auto}
+@media (max-width:760px){.pgrid2{grid-template-columns:1fr}.frow{flex-direction:column;gap:0}.pbox{padding:46px 18px 22px}.sum{position:static}}
 
 /* reveal on scroll */
 .fx .rv{opacity:0;transform:translateY(40px)}
@@ -462,10 +518,77 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
     <div class="dlist" id="dlist"></div>
     <div class="dfoot">
       <div class="drow"><span>Subtotal</span><b id="dsub">RM0</b></div>
-      <p class="note">Delivery fee and payment details are confirmed on WhatsApp.</p>
-      <button class="btn dark" id="checkout" style="width:100%;justify-content:center">Checkout on WhatsApp</button>
+      <p class="note">Pay online at checkout, or send your order to us on WhatsApp.</p>
+      <button class="btn dark" id="paybtn" style="width:100%;justify-content:center">Checkout <small class="dtag">Demo</small></button>
+      <button class="btn" id="checkout" style="width:100%;justify-content:center;margin-top:8px">Order via WhatsApp</button>
     </div>
   </aside>
+</div>
+
+<div class="modal sizes" id="sizes" role="dialog" aria-modal="true" aria-labelledby="sgt">
+  <div class="sbox">
+    <button class="x" id="sx" aria-label="Close">✕</button>
+    <div class="eyebrow" id="sgcat">Size guide</div>
+    <h3 class="disp" id="sgt">Size guide</h3>
+    <p class="fit" id="sgfit"></p>
+    <div class="unit"><button class="on" data-u="cm">cm</button><button data-u="in">inches</button></div>
+    <div class="stable" id="sgtable"></div>
+    <p class="small" id="sglen"></p>
+    <div class="finder"><b>Find my size</b><div><label for="sgin" id="sglab">Your bust (cm)</label><input id="sgin" type="number" inputmode="decimal" placeholder="e.g. 86"><span id="sgout"></span></div></div>
+    <div class="howto"><b>How to measure</b><ul id="sghow"></ul></div>
+    <p class="small">Between sizes or unsure? <a href="#" class="wa-link" target="_blank" rel="noopener">Ask us on WhatsApp</a> before you buy.</p>
+  </div>
+</div>
+
+<div class="modal pay" id="pay" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="pbox">
+    <div class="demo-flag">DEMO CHECKOUT · no payment is taken · details are not sent anywhere</div>
+    <button class="x" id="px" aria-label="Close">✕</button>
+    <div class="pstep on" id="p1">
+      <h3 class="disp" id="pt">Checkout</h3>
+      <div class="pgrid2">
+        <form id="pform" novalidate>
+          <h4>1 · Contact &amp; delivery</h4>
+          <div class="frow"><label>Full name<input name="name" required autocomplete="off" placeholder="Nur Aisyah"></label><label>Phone<input name="phone" required inputmode="tel" autocomplete="off" placeholder="012-345 6789"></label></div>
+          <label>Address<input name="addr" required autocomplete="off" placeholder="No. 12, Jalan Example"></label>
+          <div class="frow"><label>Postcode<input name="pc" required inputmode="numeric" maxlength="5" autocomplete="off" placeholder="56000"></label><label>State<select name="state" id="pstate"></select></label></div>
+          <h4>2 · Delivery</h4>
+          <div class="ship" id="ship"></div>
+          <h4>3 · Payment method</h4>
+          <div class="methods" id="methods">
+            <label class="m"><input type="radio" name="pm" value="Online banking (FPX)" checked><span><b>Online banking (FPX)</b><small>Pay from your bank account</small></span></label>
+            <label class="m"><input type="radio" name="pm" value="Credit / debit card"><span><b>Credit / debit card</b><small>Visa, Mastercard</small></span></label>
+            <label class="m"><input type="radio" name="pm" value="E-wallet"><span><b>E-wallet</b><small>Touch 'n Go, GrabPay, Boost, ShopeePay</small></span></label>
+            <label class="m"><input type="radio" name="pm" value="DuitNow QR"><span><b>DuitNow QR</b><small>Scan with any banking app</small></span></label>
+          </div>
+          <p class="small">In the live store you complete payment on the payment provider's secure page. This demo never asks for card numbers or bank logins.</p>
+        </form>
+        <aside class="sum">
+          <h4>Order summary</h4>
+          <div id="psum"></div>
+          <div class="tot"><span>Subtotal</span><span id="psub"></span></div>
+          <div class="tot"><span>Delivery</span><span id="pship"></span></div>
+          <div class="tot big"><span>Total</span><span id="ptot"></span></div>
+          <button class="btn dark" id="pgo" style="width:100%;justify-content:center">Pay now <small class="dtag">Demo</small></button>
+          <p class="err" id="perr"></p>
+        </aside>
+      </div>
+    </div>
+    <div class="pstep" id="p2">
+      <div class="spin"></div>
+      <h3 class="disp" style="text-align:center">Processing payment</h3>
+      <p class="tmsg" id="pmsg">Connecting to secure payment page…</p>
+      <p class="small" style="text-align:center">Demo only. No money is charged.</p>
+    </div>
+    <div class="pstep" id="p3">
+      <div class="okmark">✓</div>
+      <h3 class="disp" style="text-align:center">Thank you!</h3>
+      <p style="text-align:center;color:var(--muted)">Order <b id="pno"></b> is confirmed. We'll WhatsApp you when it ships.</p>
+      <div class="receipt" id="prec"></div>
+      <p class="tnote"><b>This was a demo.</b> No payment was taken and no order was placed. In the live store, payment goes through a Malaysian payment gateway and the order arrives in your back office.</p>
+      <button class="btn dark" id="pdone" style="width:100%;justify-content:center">Back to shop</button>
+    </div>
+  </div>
 </div>
 
 <div class="modal tryon" id="tryon" role="dialog" aria-modal="true" aria-labelledby="tt">
@@ -508,7 +631,8 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
       <div class="eyebrow" id="mcat"></div>
       <h3 id="mt"></h3><div class="pr" id="mp"></div><p id="md"></p>
       <label>Colour</label><div class="opts" id="mcol"></div>
-      <label>Size</label><div class="opts" id="msize"></div>
+      <div class="szrow"><label>Size</label><button class="link" id="msg" type="button">Size guide</button></div><div class="opts" id="msize"></div>
+      <p class="fit" id="mfit"></p>
       <label>Quantity</label><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div>
       <button class="btn dark" id="madd" style="justify-content:center;margin-top:10px">Add to bag</button>
       <button class="btn trybtn" id="mtry" style="justify-content:center">✦ Try it on with AI <small>Demo</small></button>
@@ -564,12 +688,13 @@ function openP(i) {
   opts(document.getElementById('mcol'), p.cols, 0, v => col = v); opts(document.getElementById('msize'), SIZES, 2, v => size = v);
   document.getElementById('qv').textContent = 1; modal.classList.add('on'); document.body.style.overflow = 'hidden';
   document.getElementById('mtry').hidden = p.c === 'Innerwear';
+  document.getElementById('mfit').textContent = FIT[i][1];
 }
 function closeP() { modal.classList.remove('on'); document.body.style.overflow = ''; }
 document.getElementById('qm').onclick = () => { qty = Math.max(1, qty - 1); document.getElementById('qv').textContent = qty; };
 document.getElementById('qp').onclick = () => { qty = Math.min(10, qty + 1); document.getElementById('qv').textContent = qty; };
 document.getElementById('mx').onclick = closeP; modal.addEventListener('click', e => { if (e.target === modal) closeP(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeP(); closeBag(); closeTry(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.getElementById('sizes').classList.contains('on')) { document.getElementById('sizes').classList.remove('on'); return; } closeP(); closeBag(); closeTry(); if (!document.getElementById('p2').classList.contains('on')) closePay(); } });
 document.getElementById('morder').onclick = () => { const p = PRODUCTS[cur];
   window.open(waURL(`Hi SOLENNE, I'd like to order:\n• ${p.n}\n• Colour: ${p.cols[col]}\n• Size: ${SIZES[size]}\n• Quantity: ${qty}\n• Price: RM${p.p * qty}`), '_blank', 'noopener'); };
 document.addEventListener('click', e => { if (e.target.closest('.modal,.drawer,.side')) return; const t = e.target.closest('.prod,.card,[data-i]'); if (t) openP(+t.dataset.i); });
@@ -635,6 +760,100 @@ document.getElementById('checkout').onclick = () => { if (!bag.length) return;
   window.open(waURL(`Hi SOLENNE, I'd like to order:\n${lines.join('\n')}\nSubtotal: RM${sub}\n\nName:\nDelivery address:`), '_blank', 'noopener'); };
 drawBag();
 
+
+
+// ===== SIZE GUIDE =====
+const CHARTS = {
+  top:    { cols: ['Bust', 'Waist', 'Hip'], rows: { XS: [80, 64, 86], S: [84, 68, 90], M: [88, 72, 94], L: [94, 78, 100], XL: [100, 84, 106] }, key: 0, how: ['Bust: around the fullest part of your chest', 'Waist: around your natural waist, the narrowest part', 'Hip: around the fullest part of your hips'] },
+  bottom: { cols: ['Waist', 'Hip'], rows: { XS: [62, 88], S: [66, 92], M: [70, 96], L: [76, 102], XL: [82, 108] }, key: 0, how: ['Waist: around your natural waist, the narrowest part', 'Hip: around the fullest part of your hips, feet together'] },
+  bra:    { cols: ['Bust', 'Underbust'], rows: { XS: ['76–80', '62–66'], S: ['80–84', '66–70'], M: ['84–88', '70–74'], L: ['88–94', '74–80'], XL: ['94–100', '80–86'] }, key: 0, how: ['Bust: around the fullest part, without a padded bra', 'Underbust: snugly around your ribcage, just under the bust'] },
+  brief:  { cols: ['Waist', 'Hip'], rows: { XS: ['58–62', '82–86'], S: ['62–66', '86–90'], M: ['66–70', '90–94'], L: ['70–76', '94–100'], XL: ['76–82', '100–106'] }, key: 1, how: ['Waist: around your natural waist', 'Hip: around the fullest part of your hips'] }
+};
+const FIT = [
+  ['top', 'Relaxed fit. The tie waist adjusts.', 'Dress length 118 cm (size M).'],
+  ['bottom', 'True to size. Soft elastic waist.', 'Skirt length 80 cm (size M).'],
+  ['top', 'Loose fit. The skirt has an elastic back waist.', 'Top length 85 cm, skirt length 100 cm (size M).'],
+  ['top', 'Oversized fit. Size down for a closer fit.', 'Shirt length 72 cm (size M).'],
+  ['bottom', 'High waist, true to size.', 'Inseam 76 cm, total length 98 cm (size M).'],
+  ['top', 'True to size.', 'Blouse length 60 cm (size M).'],
+  ['top', 'Relaxed fit. Sleeves can be rolled.', 'Cardigan length 62 cm (size M).'],
+  ['top', 'Bias cut, close to the body. Size up if between sizes.', 'Dress length 112 cm (size M).'],
+  ['bra', 'Stretchy seamless knit; fits a range. Removable pads.', ''],
+  ['brief', 'Full coverage, true to size.', ''],
+  ['brief', 'Seamless stretch, true to size.', ''],
+  ['bra', 'Fitted with adjustable straps.', 'Camisole length 58 cm (size M).']
+];
+let sgUnit = 'cm';
+const sgFmt = v => sgUnit === 'cm' ? v : String(v).split('–').map(n => (n / 2.54).toFixed(1)).join('–');
+function drawChart() {
+  const [type] = FIT[cur], ch = CHARTS[type];
+  document.getElementById('sgtable').innerHTML = `<table><tr><th>Size</th>${ch.cols.map(c => `<th>${c} (${sgUnit})</th>`).join('')}</tr>${Object.entries(ch.rows).map(([sz, v]) => `<tr data-sz="${sz}"><td>${sz}</td>${v.map(x => `<td>${sgFmt(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+  document.getElementById('sglab').textContent = `Your ${ch.cols[ch.key].toLowerCase()} (${sgUnit})`;
+  findSize();
+}
+function findSize() {
+  const ch = CHARTS[FIT[cur][0]], raw = parseFloat(document.getElementById('sgin').value), out = document.getElementById('sgout');
+  document.querySelectorAll('#sgtable tr').forEach(r => r.classList.remove('hit'));
+  if (!raw) { out.textContent = ''; return; }
+  const v = sgUnit === 'cm' ? raw : raw * 2.54;
+  const top = x => parseFloat(String(x).split('–').pop());
+  const sz = Object.keys(ch.rows).find(k => v <= top(ch.rows[k][ch.key]) + (typeof ch.rows[k][ch.key] === 'number' ? 2 : 0));
+  out.textContent = sz ? `We suggest size ${sz}` : 'Larger than XL: ask us on WhatsApp';
+  if (sz) document.querySelector(`#sgtable tr[data-sz="${sz}"]`).classList.add('hit');
+}
+function openSizes() {
+  const p = PRODUCTS[cur], [type, fit, len] = FIT[cur];
+  document.getElementById('sgcat').textContent = 'Size guide · ' + p.c; document.getElementById('sgt').textContent = p.n;
+  document.getElementById('sgfit').textContent = fit; document.getElementById('sglen').textContent = len;
+  document.getElementById('sghow').innerHTML = CHARTS[type].how.map(h => `<li>${h}</li>`).join('');
+  document.getElementById('sgin').value = ''; drawChart(); document.getElementById('sizes').classList.add('on');
+}
+document.getElementById('msg').onclick = openSizes;
+document.getElementById('sx').onclick = () => document.getElementById('sizes').classList.remove('on');
+document.getElementById('sizes').addEventListener('click', e => { if (e.target.id === 'sizes') e.target.classList.remove('on'); });
+document.getElementById('sgin').addEventListener('input', findSize);
+document.querySelectorAll('.unit button').forEach(b => b.onclick = () => { sgUnit = b.dataset.u; document.querySelectorAll('.unit button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('sgin').value = ''; drawChart(); });
+
+// ===== DEMO CHECKOUT (no payment, nothing sent) =====
+const STATES = ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Labuan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Putrajaya', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu'];
+const EAST = ['Sabah', 'Sarawak', 'Labuan'], FREE_OVER = 150;
+document.getElementById('pstate').innerHTML = STATES.map(x => `<option${x === 'Selangor' ? ' selected' : ''}>${x}</option>`).join('');
+const payEl = document.getElementById('pay'), pStep = n => ['p1', 'p2', 'p3'].forEach((id, i) => document.getElementById(id).classList.toggle('on', i === n - 1));
+const subOf = () => bag.reduce((a, x) => a + x.qty * PRODUCTS[x.id].p, 0);
+function shipOpts() {
+  const east = EAST.includes(document.getElementById('pstate').value), sub = subOf();
+  const std = sub >= FREE_OVER ? 0 : east ? 15 : 8, exp = east ? 25 : 15;
+  return [{ k: 'std', n: 'Standard delivery', d: east ? '5–7 working days' : '2–4 working days', f: std }, { k: 'exp', n: 'Express delivery', d: east ? '2–3 working days' : '1–2 working days', f: exp }];
+}
+function drawPay() {
+  const sel = (document.querySelector('input[name=ship]:checked') || {}).value || 'std', opts = shipOpts();
+  document.getElementById('ship').innerHTML = opts.map(o => `<label class="m"><input type="radio" name="ship" value="${o.k}" ${o.k === sel ? 'checked' : ''}><span><b>${o.n}</b><small>${o.d}</small></span><span class="r">${o.f ? 'RM' + o.f : 'Free'}</span></label>`).join('')
+    + `<p class="small">Free standard delivery for orders RM${FREE_OVER} and above.</p>`;
+  const fee = opts.find(o => o.k === sel).f, sub = subOf();
+  document.getElementById('psum').innerHTML = bag.map(x => { const p = PRODUCTS[x.id]; return `<div class="sline"><div>${p.n}<small>${x.colour} · ${x.size} · × ${x.qty}</small></div><b>RM${p.p * x.qty}</b></div>`; }).join('');
+  document.getElementById('psub').textContent = 'RM' + sub; document.getElementById('pship').textContent = fee ? 'RM' + fee : 'Free'; document.getElementById('ptot').textContent = 'RM' + (sub + fee);
+  document.getElementById('pgo').innerHTML = `Pay RM${sub + fee} <small class="dtag">Demo</small>`;
+}
+document.getElementById('paybtn').onclick = () => { if (!bag.length) { toast('Your bag is empty'); return; } closeBag(); pStep(1); document.getElementById('perr').textContent = ''; drawPay(); payEl.classList.add('on'); document.body.style.overflow = 'hidden'; };
+document.getElementById('pstate').addEventListener('change', drawPay);
+document.getElementById('ship').addEventListener('change', drawPay);
+const closePay = () => { payEl.classList.remove('on'); document.body.style.overflow = ''; };
+document.getElementById('px').onclick = closePay;
+document.getElementById('pgo').onclick = () => {
+  const f = document.getElementById('pform'); let ok = true;
+  ['name', 'phone', 'addr', 'pc'].forEach(n => { const el = f.elements[n], bad = !el.value.trim() || (n === 'pc' && !/^\d{5}$/.test(el.value.trim())); el.classList.toggle('bad', bad); if (bad) ok = false; });
+  if (!ok) { document.getElementById('perr').textContent = 'Please fill in your name, phone, address and a 5-digit postcode.'; return; }
+  const pm = f.elements.pm.value, total = document.getElementById('ptot').textContent, lines = document.getElementById('psum').innerHTML, shipTxt = document.getElementById('pship').textContent;
+  pStep(2); const msgs = ['Connecting to secure payment page…', 'Waiting for ' + pm + '…', 'Confirming payment…']; let k = 0;
+  document.getElementById('pmsg').textContent = msgs[0];
+  const t = setInterval(() => { k++; if (k < msgs.length) document.getElementById('pmsg').textContent = msgs[k]; else {
+    clearInterval(t);
+    document.getElementById('pno').textContent = 'SOL-DEMO-' + String(Date.now()).slice(-5);
+    document.getElementById('prec').innerHTML = lines + `<div class="tot"><span>Delivery</span><span>${shipTxt}</span></div><div class="tot"><span>Paid by</span><span>${pm}</span></div><div class="tot big"><span>Total</span><span>${total}</span></div>`;
+    bag = []; saveBag(); drawBag(); pStep(3);
+  } }, 1100);
+};
+document.getElementById('pdone').onclick = () => { closePay(); document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); };
 
 // ===== AI TRY-ON (DEMO): runs only in this browser; nothing is uploaded or generated =====
 const tryon = document.getElementById('tryon'), tfile = document.getElementById('tfile'), drop = document.getElementById('drop'), tgo = document.getElementById('tgo'), tcons = document.getElementById('tcons');
