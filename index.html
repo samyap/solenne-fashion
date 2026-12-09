@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLENNE | Modern Everyday Fashion in Malaysia · Dresses, Linen & Modest Wear</title>
+<meta name="description" content="SOLENNE: effortless modern wear for Malaysian days. Linen dresses, blouses, wide pants and modern kurung sets in small batches. Order on WhatsApp.">
+<meta property="og:title" content="SOLENNE — Effortless modern wear">
+<meta property="og:description" content="Linen dresses, blouses, wide pants and modern kurung sets. Order on WhatsApp.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"SOLENNE","description":"Modern everyday fashion: linen dresses, blouses, wide pants and modern kurung sets.","areaServed":"Malaysia","priceRange":"RM69 - RM169","telephone":"+60146551155"}
+</script>
+<style>
+:root{--paper:#f5f0e8;--sand:#ebe3d6;--ink:#1d1b19;--muted:#7a7268;--line:#d9cfc0;--clay:#b5714f;--olive:#6f7559}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1240px,92%);margin:0 auto}
+.disp{font-family:'Italiana',serif;font-weight:400;letter-spacing:.02em;line-height:.95}
+.ital{font-family:'Playfair Display',serif;font-style:italic;font-weight:500}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;border:1px solid var(--ink);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;transition:all .3s}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+/* image slot: shows a soft colour + name until the real photo is added */
+.ph{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--tone,#d8ccb8) 80%,#fff),var(--tone,#d8ccb8))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .mono{position:absolute;inset:0;display:grid;place-items:center;font-family:'Italiana',serif;font-size:clamp(2rem,5vw,4rem);color:rgba(29,27,25,.28);letter-spacing:.1em;text-align:center;padding:10px}
+img.miss{display:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(245,240,232,.9);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.nav ul a:hover{color:var(--clay)}
+.brand{grid-column:2;font-family:'Italiana',serif;font-size:1.9rem;letter-spacing:.32em}
+.nav .right{grid-column:3;justify-self:end}
+.nav .right a{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--clay);transform-origin:0 50%;transform:scaleX(0)}
+
+/* 1. HERO — pinned, window opens to full bleed, word splits (scrubbed + parallax) */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;display:grid;place-items:center}
+.hero .word{position:absolute;z-index:1;font-size:clamp(5rem,19vw,18rem);white-space:nowrap;display:flex;gap:2vw;color:var(--ink)}
+.hero .word span{display:inline-block}
+.hero .window{position:relative;z-index:2;width:100%;height:100%;clip-path:inset(22% 34% 18% 34% round 260px 260px 0 0);--tone:#cdb99f}
+.hero .window .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45));opacity:0}
+.hero .copy{position:absolute;z-index:3;left:0;right:0;bottom:9vh;text-align:center;color:#fff;opacity:0}
+.hero .copy h1{font-size:clamp(2.4rem,6vw,5rem)}
+.hero .copy p{margin:12px auto 26px;max-width:460px;font-size:1.02rem;opacity:.92}
+.hero .copy .btn{border-color:#fff;color:#fff}
+.hero .float{position:absolute;z-index:2;width:clamp(110px,13vw,190px);aspect-ratio:3/4;border-radius:4px;box-shadow:0 30px 50px -25px rgba(0,0,0,.45)}
+.hero .f1{left:7%;top:18%}.hero .f2{right:8%;top:14%}.hero .f3{left:13%;bottom:10%}.hero .f4{right:12%;bottom:12%}
+.hero .intro{position:absolute;z-index:3;left:0;right:0;bottom:6vh;text-align:center}
+.hero .intro p{font-size:.95rem;color:var(--muted);margin-bottom:6px}
+.cue{display:inline-block;width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2. ribbon — scroll-linked */
+.ribbon{padding:80px 0 50px;overflow:hidden}
+.ribbon .row{display:flex;gap:4vw;white-space:nowrap;font-size:clamp(2.6rem,8vw,7rem);will-change:transform}
+.ribbon .row span{display:inline-flex;align-items:center;gap:4vw}
+.ribbon .row span::after{content:"✦";font-size:.35em;color:var(--clay)}
+.ribbon .r2{color:transparent;-webkit-text-stroke:1px var(--ink)}
+
+/* 3. NEW ARRIVALS — horizontal scroll on vertical scroll */
+.arrivals{position:relative;background:var(--sand);overflow:hidden}
+.track{display:flex;align-items:center;gap:3vw;height:100vh;min-height:640px;padding:0 6vw;will-change:transform}
+.arr-intro{flex:0 0 min(380px,78vw)}
+.arr-intro h2{font-size:clamp(3rem,7vw,6rem)}
+.arr-intro p{margin:18px 0 26px;color:var(--muted);max-width:320px}
+.hint{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.hint b{width:60px;height:1px;background:var(--ink)}
+.prod{flex:0 0 min(320px,70vw);cursor:pointer}
+.prod .ph{aspect-ratio:3/4;border-radius:3px}
+.prod .ph img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .ph img{transform:scale(1.05)}
+.prod .tag{position:absolute;z-index:2;top:14px;left:14px;background:var(--paper);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px}
+.prod .quick{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;background:var(--paper);text-align:center;padding:12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:all .35s}
+.prod:hover .quick,.prod:focus-visible .quick{opacity:1;transform:none}
+.prod .meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.prod h3{font-weight:500;font-size:1rem}
+.prod .price{font-weight:600}
+.prod small{color:var(--muted);font-size:.8rem}
+.arr-end{flex:0 0 min(340px,78vw);text-align:center}
+.arr-end h3{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:20px}
+.arr-bar{position:absolute;left:6vw;right:6vw;bottom:5vh;height:1px;background:var(--line)}
+.arr-bar i{display:block;height:2px;margin-top:-.5px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.counter{position:absolute;right:6vw;top:calc(72px + 4vh);font-family:'Italiana',serif;font-size:1.4rem}
+
+/* 4. LOOKBOOK — sticky scroll */
+.look{padding:120px 0 40px}
+.look .head{text-align:center;margin-bottom:60px}
+.look .head h2{font-size:clamp(3rem,7vw,6rem)}
+.look .grid{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:stretch}
+.look .stagewrap{position:relative}
+.look .stage{position:sticky;top:100px;height:calc(100vh - 140px);max-height:760px}
+.look .stage .ph{position:absolute;inset:0;border-radius:3px;opacity:0;transform:scale(1.06);transition:opacity .8s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.look .stage .ph.on{opacity:1;transform:none}
+.look .stage .num{position:absolute;z-index:2;left:22px;bottom:18px;font-family:'Italiana',serif;font-size:4.5rem;color:#fff;line-height:1;text-shadow:0 6px 20px rgba(0,0,0,.25)}
+.look .story{min-height:85vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .6s}
+.look .story.on{opacity:1}
+.look .story h3{font-size:clamp(2.2rem,4vw,3.4rem);margin:10px 0 16px}
+.look .story p{color:var(--muted);max-width:420px}
+.look .items{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.look .items button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-size:.82rem;transition:all .3s}
+.look .items button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+
+/* 5. CATEGORIES — parallax frames */
+.cats{padding:60px 0 120px}
+.cats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;display:block;aspect-ratio:3/4.4;border-radius:3px;overflow:hidden}
+.cat .ph{position:absolute;left:0;right:0;top:-12%;height:124%}
+.cat .lbl{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.cat .lbl b{font-family:'Italiana',serif;font-weight:400;font-size:2rem;display:block;line-height:1}
+.cat .lbl span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.cat:nth-child(even){margin-top:70px}
+
+/* 6. ABOUT — scrubbed clip reveal */
+.about{padding:40px 0 130px}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.about .reveal{aspect-ratio:4/5;border-radius:3px;overflow:hidden;--tone:#cbbba3}
+.about h2{font-size:clamp(2.6rem,5vw,4.4rem);margin:12px 0 22px}
+.about p{color:var(--muted);margin-bottom:16px;max-width:460px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.perks div{border-top:1px solid var(--ink);padding-top:12px;font-size:.88rem}
+.perks b{display:block;font-weight:600;margin-bottom:2px}
+
+/* 7. CTA — scrubbed */
+.cta{background:var(--ink);color:var(--paper);text-align:center;padding:140px 0;overflow:hidden}
+.cta h2{font-size:clamp(3.4rem,12vw,11rem)}
+.cta p{color:#bdb4a7;margin:24px auto 34px;max-width:440px}
+.cta .btn{border-color:var(--paper);color:var(--paper)}
+footer{background:var(--ink);color:#a59c90;border-top:1px solid #34302b;padding:30px 0;font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--paper)}
+
+/* reveal on scroll */
+.fx .rv{opacity:0;transform:translateY(40px)}
+
+/* quick view */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(29,27,25,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.box{background:var(--paper);max-width:860px;width:100%;display:grid;grid-template-columns:1fr 1fr;position:relative;max-height:92vh;overflow:auto;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}
+.box .ph{aspect-ratio:3/4}
+.box .in{padding:34px 30px;display:flex;flex-direction:column;gap:12px}
+.box h3{font-family:'Italiana',serif;font-weight:400;font-size:2.2rem;line-height:1.05}
+.box .pr{font-size:1.15rem;font-weight:600}
+.box p{color:var(--muted);font-size:.92rem}
+.box label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{min-width:46px;padding:9px 12px;border:1px solid var(--line);background:transparent;font-size:.85rem}
+.opts button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);width:max-content}
+.qty button{width:40px;height:40px;border:0;background:transparent;font-size:1.1rem}
+.qty span{width:36px;text-align:center}
+.box .x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);font-size:1rem;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.box .note{font-size:.78rem}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(37,211,102,.6)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+/* without effects: arrivals becomes a swipe row */
+html:not(.fx) .track{overflow-x:auto;height:auto;padding:100px 6vw;scroll-snap-type:x mandatory}
+html:not(.fx) .prod{scroll-snap-align:start}
+html:not(.fx) .arr-bar,html:not(.fx) .counter{display:none}
+html:not(.fx) .hero .window{clip-path:none}
+html:not(.fx) .hero .copy{opacity:1}
+html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
+
+@media (max-width:900px){
+  .nav ul{display:none}.nav{grid-template-columns:1fr auto}.brand{grid-column:1;font-size:1.5rem}.nav .right{grid-column:2}
+  .look .grid,.about .grid{grid-template-columns:1fr}
+  .look .stagewrap{position:sticky;top:72px;height:50vh;z-index:2;align-self:start;background:var(--paper);padding-bottom:10px}
+  .look .stage{position:relative;top:0;height:100%}
+  .look .story{min-height:70vh;justify-content:flex-end;padding-bottom:8vh}
+  .cats .grid{grid-template-columns:1fr 1fr}.cat:nth-child(even){margin-top:40px}
+  .perks{grid-template-columns:1fr}
+  .box{grid-template-columns:1fr}.box .ph{aspect-ratio:4/3}
+  .hero .window{clip-path:inset(20% 18% 22% 18% round 200px 200px 0 0)}
+  .hero .float{width:90px}
+}
+@media (prefers-reduced-motion:reduce){.cue{animation:none}}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')</script>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <ul><li><a href="#arrivals">New In</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#shop">Shop</a></li><li><a href="#about">About</a></li></ul>
+    <a href="#top" class="brand">SOLENNE</a>
+    <div class="right"><a href="#" class="wa-link" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="word disp" id="word"><span id="w1">SOL</span><span id="w2">ENNE</span></div>
+  <div class="float ph f1" data-speed="1.4" style="--tone:#e2d3c1"><img src="img/p1.jpg" alt="" onerror="this.classList.add('miss')"></div>
+  <div class="float ph f2" data-speed="-1.1" style="--tone:#cfc3d9"><img src="img/p6.jpg" alt="" onerror="this.classList.add('miss')"></div>
+  <div class="float ph f3" data-speed="-1.6" style="--tone:#c4d1c0"><img src="img/p3.jpg" alt="" onerror="this.classList.add('miss')"></div>
+  <div class="float ph f4" data-speed="1.8" style="--tone:#d6bfa7"><img src="img/p7.jpg" alt="" onerror="this.classList.add('miss')"></div>
+  <div class="window ph" id="window"><img src="img/hero.jpg" alt="Woman in a flowing linen dress walking in warm afternoon light" onerror="this.classList.add('miss')"><div class="shade" id="shade"></div></div>
+  <div class="intro" id="intro"><p>New Season · Effortless modern wear</p><span class="cue"></span></div>
+  <div class="copy" id="copy">
+    <div class="eyebrow" style="color:#fff">The Linen Edit</div>
+    <h1 class="disp">Made for Malaysian days</h1>
+    <p>Breathable linen, soft satin and modern kurung sets, made in small batches.</p>
+    <a href="#arrivals" class="btn">Shop New In</a>
+  </div>
+</section>
+
+<!-- 2. scroll-linked ribbon -->
+<section class="ribbon" aria-hidden="true">
+  <div class="row r1 disp"><span>New Season</span><span>Linen</span><span>Modest</span><span>Resort</span><span>New Season</span><span>Linen</span><span>Modest</span></div>
+  <div class="row r2 disp"><span>Small batches</span><span>Made to move</span><span>Small batches</span><span>Made to move</span><span>Small batches</span></div>
+</section>
+
+<!-- 3. NEW ARRIVALS: horizontal scroll -->
+<section class="arrivals" id="arrivals">
+  <div class="track" id="track">
+    <div class="arr-intro">
+      <div class="eyebrow">Just landed</div>
+      <h2 class="disp">New<br>Arrivals</h2>
+      <p>Eight new pieces for warm days and long evenings. Tap any piece to choose your size and order on WhatsApp.</p>
+      <div class="hint"><b></b>Keep scrolling</div>
+    </div>
+    <!-- products injected by script -->
+    <div class="arr-end" id="arrEnd">
+      <div class="eyebrow">Can't decide?</div>
+      <h3 class="disp">Ask us for<br>a styling tip</h3>
+      <a href="#" class="btn dark wa-link" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="counter" id="counter">01 / 08</div>
+  <div class="arr-bar"><i id="arrBar"></i></div>
+</section>
+
+<!-- 4. LOOKBOOK: sticky scroll -->
+<section class="look" id="lookbook">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow rv">Lookbook</div><h2 class="disp rv">Four ways to wear it</h2></div>
+    <div class="grid">
+      <div class="stagewrap">
+        <div class="stage" id="stage">
+          <div class="ph on" style="--tone:#dcc9b0"><img src="img/look1.jpg" alt="Look 1: linen wrap dress for a weekend brunch" onerror="this.classList.add('miss')"><div class="mono">Look 01</div></div>
+          <div class="ph" style="--tone:#c9d3c4"><img src="img/look2.jpg" alt="Look 2: kurung set for Raya visits" onerror="this.classList.add('miss')"><div class="mono">Look 02</div></div>
+          <div class="ph" style="--tone:#d3c7da"><img src="img/look3.jpg" alt="Look 3: satin skirt and blouse for the office" onerror="this.classList.add('miss')"><div class="mono">Look 03</div></div>
+          <div class="ph" style="--tone:#2c2a27"><img src="img/look4.jpg" alt="Look 4: black slip dress for dinner" onerror="this.classList.add('miss')"><div class="mono" style="color:rgba(255,255,255,.25)">Look 04</div></div>
+          <div class="num" id="lookNum">01</div>
+        </div>
+      </div>
+      <div class="stories">
+        <div class="story on"><div class="eyebrow">Look 01 · Weekend brunch</div><h3 class="disp">Easy in linen</h3><p>The Aira wrap dress in oat linen, flat sandals and a woven bag. Light enough for a 33°C Saturday in town.</p><div class="items"><button data-i="0">Aira Linen Wrap Dress · RM129</button></div></div>
+        <div class="story"><div class="eyebrow">Look 02 · Raya visits</div><h3 class="disp">Modern kurung</h3><p>The Noor set in sage: a relaxed top over a flowing skirt, with pockets. Comfortable through a full day of open houses.</p><div class="items"><button data-i="2">Noor Modern Kurung Set · RM169</button></div></div>
+        <div class="story"><div class="eyebrow">Look 03 · Office days</div><h3 class="disp">Soft tailoring</h3><p>The Liya puff-sleeve blouse tucked into the Selene satin midi skirt. Polished for meetings, easy for the commute.</p><div class="items"><button data-i="5">Liya Puff-Sleeve Blouse · RM69</button><button data-i="1">Selene Satin Midi Skirt · RM89</button></div></div>
+        <div class="story"><div class="eyebrow">Look 04 · Dinner date</div><h3 class="disp">After dark</h3><p>The Esme slip dress with the Dara knit cardigan over the shoulders for air-conditioned restaurants.</p><div class="items"><button data-i="7">Esme Slip Dress · RM119</button><button data-i="6">Dara Knit Cardigan · RM109</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CATEGORIES: parallax -->
+<section class="cats" id="shop">
+  <div class="wrap">
+    <div class="look head" style="padding:0;margin-bottom:50px;text-align:center"><div class="eyebrow rv">Shop by category</div><h2 class="disp rv" style="font-size:clamp(3rem,7vw,6rem)">Find your piece</h2></div>
+    <div class="grid">
+      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#dccab3"><img src="img/cat-dresses.jpg" alt="Dresses" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Dresses</b><span>From RM119</span></div></a>
+      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#ead6d0"><img src="img/cat-tops.jpg" alt="Tops and blouses" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Tops</b><span>From RM69</span></div></a>
+      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#b9b4aa"><img src="img/cat-bottoms.jpg" alt="Skirts and pants" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Bottoms</b><span>From RM89</span></div></a>
+      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#c3cfbf"><img src="img/cat-modest.jpg" alt="Modest wear" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Modest</b><span>From RM169</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ABOUT: scrubbed clip reveal -->
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div class="reveal ph" id="reveal"><img src="img/about.jpg" alt="Linen fabric being cut on a tailor's table" onerror="this.classList.add('miss')"><div class="mono">SOLENNE</div></div>
+    <div>
+      <div class="eyebrow rv">Our story</div>
+      <h2 class="disp rv">Fewer pieces,<br><span class="ital">worn more often</span></h2>
+      <p class="rv">SOLENNE makes easy, modern clothes for warm Malaysian days. We work in small batches with breathable fabrics like linen and soft satin, so every piece feels good from morning to night.</p>
+      <p class="rv">Order on WhatsApp and we'll help you choose the right size before you pay.</p>
+      <div class="perks">
+        <div class="rv"><b>Small batches</b>Limited runs, less waste</div>
+        <div class="rv"><b>Size help</b>Ask us before you buy</div>
+        <div class="rv"><b>Easy ordering</b>Choose, chat, done</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section class="cta">
+  <h2 class="disp" id="ctaH">Dress the moment</h2>
+  <p>New pieces every season. Message us to order or ask about sizes.</p>
+  <a href="#" class="btn wa-link" target="_blank" rel="noopener">Order on WhatsApp</a>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© <span id="yr">2026</span> SOLENNE. All rights reserved.</div><div>Website by <a href="https://midzone.lifestyle/" target="_blank" rel="noopener">Midzone Lifestyle</a></div></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <button class="x" id="mx" aria-label="Close">✕</button>
+    <div class="ph" id="mph"><img id="mi" alt=""><div class="mono" id="mmono"></div></div>
+    <div class="in">
+      <div class="eyebrow" id="mcat"></div>
+      <h3 id="mt"></h3><div class="pr" id="mp"></div><p id="md"></p>
+      <label>Colour</label><div class="opts" id="mcol"></div>
+      <label>Size</label><div class="opts" id="msize"></div>
+      <label>Quantity</label><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div>
+      <button class="btn dark" id="morder" style="justify-content:center;margin-top:10px">Order on WhatsApp</button>
+      <p class="note">We'll confirm stock, delivery and payment on WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<a class="wa wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// ===== Store settings: change the WhatsApp number here =====
+const WA = '60146551155';
+const PRODUCTS = [
+  {n:'Aira Linen Wrap Dress', c:'Dresses', p:129, img:'p1', tone:'#dcc9b0', tag:'New', cols:['Oat','Sage','Black'], d:'A wrap dress in breathable washed linen with a tie waist and fluttery sleeves. Midi length.'},
+  {n:'Selene Satin Midi Skirt', c:'Bottoms', p:89, img:'p2', tone:'#cfc3d9', cols:['Lilac','Champagne','Black'], d:'Bias-cut satin skirt with a soft elastic waist that moves beautifully as you walk.'},
+  {n:'Noor Modern Kurung Set', c:'Modest', p:169, img:'p3', tone:'#c4d1c0', tag:'Raya', cols:['Sage','Dusty Rose','Navy'], d:'A relaxed modern kurung: loose top and flowing skirt with side pockets, in a light crepe.'},
+  {n:'Mika Relaxed Linen Shirt', c:'Tops', p:79, img:'p4', tone:'#e8dfd1', cols:['White','Oat','Sky'], d:'An oversized linen shirt to wear open over a camisole, or tucked into wide pants.'},
+  {n:'Hana Pleated Wide Pants', c:'Bottoms', p:99, img:'p5', tone:'#b9b4aa', cols:['Stone','Black','Olive'], d:'High-waisted wide-leg pants with front pleats and a flattering, fluid drape.'},
+  {n:'Liya Puff-Sleeve Blouse', c:'Tops', p:69, img:'p6', tone:'#ecd8d2', tag:'Best Seller', cols:['Blush','White','Butter'], d:'A cotton blouse with soft puff sleeves and covered buttons. Easy to dress up or down.'},
+  {n:'Dara Knit Cardigan', c:'Tops', p:109, img:'p7', tone:'#d3b89c', cols:['Camel','Cream','Grey'], d:'A fine-knit cardigan for air-conditioned offices, cinemas and evening dinners.'},
+  {n:'Esme Slip Dress', c:'Dresses', p:119, img:'p8', tone:'#2f2c29', cols:['Black','Espresso','Emerald'], d:'A bias-cut satin slip dress with adjustable straps. Layer it or wear it on its own.'}
+];
+const SIZES = ['XS','S','M','L','XL'];
+const waURL = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('.wa-link').forEach(a => a.href = waURL("Hi SOLENNE, I'd like to ask about your clothes."));
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// products into the arrivals track
+document.getElementById('arrEnd').insertAdjacentHTML('beforebegin', PRODUCTS.map((p, i) => `
+  <article class="prod" data-i="${i}" tabindex="0" role="button" aria-label="${p.n}, RM${p.p}">
+    <div class="ph" style="--tone:${p.tone}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" onerror="this.classList.add('miss')"><div class="mono" ${p.tone === '#2f2c29' ? 'style="color:rgba(255,255,255,.25)"' : ''}>${p.n.split(' ')[0]}</div><span class="quick">Quick view</span></div>
+    <div class="meta"><div><h3>${p.n}</h3><small>${p.c} · ${p.cols.length} colours</small></div><div class="price">RM${p.p}</div></div>
+  </article>`).join(''));
+
+// quick view + WhatsApp order
+const modal = document.getElementById('modal'); let cur = 0, col = 0, size = 2, qty = 1;
+function opts(el, list, sel, cb) { el.innerHTML = list.map((x, i) => `<button type="button" class="${i === sel ? 'on' : ''}">${x}</button>`).join(''); [...el.children].forEach((b, i) => b.onclick = () => { cb(i); [...el.children].forEach((x, j) => x.classList.toggle('on', j === i)); }); }
+function openP(i) {
+  cur = i; col = 0; size = 2; qty = 1; const p = PRODUCTS[i];
+  const mi = document.getElementById('mi'); mi.classList.remove('miss'); mi.onerror = () => mi.classList.add('miss'); mi.src = `img/${p.img}.jpg`; mi.alt = p.n;
+  document.getElementById('mph').style.setProperty('--tone', p.tone); document.getElementById('mmono').textContent = p.n.split(' ')[0];
+  document.getElementById('mcat').textContent = p.c; document.getElementById('mt').textContent = p.n; document.getElementById('mp').textContent = 'RM' + p.p; document.getElementById('md').textContent = p.d;
+  opts(document.getElementById('mcol'), p.cols, 0, v => col = v); opts(document.getElementById('msize'), SIZES, 2, v => size = v);
+  document.getElementById('qv').textContent = 1; modal.classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function closeP() { modal.classList.remove('on'); document.body.style.overflow = ''; }
+document.getElementById('qm').onclick = () => { qty = Math.max(1, qty - 1); document.getElementById('qv').textContent = qty; };
+document.getElementById('qp').onclick = () => { qty = Math.min(10, qty + 1); document.getElementById('qv').textContent = qty; };
+document.getElementById('mx').onclick = closeP; modal.addEventListener('click', e => { if (e.target === modal) closeP(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeP(); });
+document.getElementById('morder').onclick = () => { const p = PRODUCTS[cur];
+  window.open(waURL(`Hi SOLENNE, I'd like to order:\n• ${p.n}\n• Colour: ${p.cols[col]}\n• Size: ${SIZES[size]}\n• Quantity: ${qty}\n• Price: RM${p.p * qty}`), '_blank', 'noopener'); };
+document.addEventListener('click', e => { const t = e.target.closest('.prod,[data-i]'); if (t && !e.target.closest('.modal')) openP(+t.dataset.i); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('prod')) openP(+e.target.dataset.i); });
+
+// header
+const hdr = document.getElementById('hdr'); addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 40), { passive: true });
+
+// lookbook: which story is active (works with or without GSAP)
+const stories = [...document.querySelectorAll('.story')], looks = [...document.querySelectorAll('#stage .ph')], lookNum = document.getElementById('lookNum');
+const lo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const n = stories.indexOf(e.target); stories.forEach((s, i) => s.classList.toggle('on', i === n)); looks.forEach((l, i) => l.classList.toggle('on', i === n)); lookNum.textContent = '0' + (n + 1); } }), { rootMargin: '-50% 0px -45% 0px' });
+stories.forEach(s => lo.observe(s));
+
+// ===== scroll effects =====
+const root = document.documentElement;
+if (!window.gsap || !window.ScrollTrigger) root.classList.remove('fx');
+else if (root.classList.contains('fx')) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to('#prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  // intro on load
+  gsap.from('#w1', { xPercent: -30, opacity: 0, duration: 1.4, ease: 'power4.out' });
+  gsap.from('#w2', { xPercent: 30, opacity: 0, duration: 1.4, ease: 'power4.out' });
+  gsap.from('#window', { scale: .85, opacity: 0, duration: 1.4, ease: 'power3.out', delay: .1 });
+  gsap.from('.hero .float', { y: 60, opacity: 0, duration: 1.2, stagger: .1, delay: .3, ease: 'power3.out' });
+
+  const mm = gsap.matchMedia();
+  mm.add({ desk: '(min-width:901px)', mob: '(max-width:900px)' }, ctx => {
+    const { desk } = ctx.conditions;
+    // 1. HERO pinned: the arch window opens to full screen, the word splits, photos drift (scrubbed + parallax)
+    const ht = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=130%', scrub: 1, pin: true } });
+    ht.to('#window', { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none' }, 0)
+      .to('#w1', { xPercent: -60, ease: 'none' }, 0).to('#w2', { xPercent: 60, ease: 'none' }, 0)
+      .to('#intro', { opacity: 0, y: 20, ease: 'none', duration: .2 }, 0)
+      .to('#shade', { opacity: 1, ease: 'none', duration: .4 }, .55)
+      .to('#copy', { opacity: 1, ease: 'none', duration: .35 }, .65)
+      .from('#copy h1', { y: 40, ease: 'none', duration: .35 }, .65);
+    gsap.utils.toArray('.hero .float').forEach(el => { const s = parseFloat(el.dataset.speed);
+      ht.to(el, { y: -s * (desk ? 220 : 120), x: s * 30, rotate: s * 6, opacity: 0, ease: 'none' }, 0); });
+
+    // 3. ARRIVALS: vertical scroll moves the row sideways while pinned
+    const track = document.getElementById('track'), dist = () => track.scrollWidth - innerWidth;
+    const hz = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#arrivals', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, invalidateOnRefresh: true, anticipatePin: 1,
+      onUpdate: self => { document.getElementById('arrBar').style.transform = `scaleX(${self.progress})`; document.getElementById('counter').textContent = String(Math.min(8, Math.floor(self.progress * 8) + 1)).padStart(2, '0') + ' / 08'; } } });
+    gsap.utils.toArray('.prod').forEach((p, i) => {
+      gsap.fromTo(p, { y: i % 2 ? 90 : -40, rotate: i % 2 ? 2 : -2 }, { y: i % 2 ? -30 : 50, rotate: 0, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
+      gsap.fromTo(p.querySelector('img'), { xPercent: -8, scale: 1.15 }, { xPercent: 8, scale: 1.15, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
+    });
+  });
+
+  // 2. ribbon rows move opposite ways (scroll-linked)
+  gsap.fromTo('.ribbon .r1', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: '.ribbon', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.ribbon .r2', { xPercent: -35 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.ribbon', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // 5. category photos drift inside their frames (parallax)
+  gsap.utils.toArray('.cat .ph').forEach((ph, i) => gsap.fromTo(ph, { yPercent: -8 - i % 2 * 4 }, { yPercent: 8 + i % 2 * 4, ease: 'none', scrollTrigger: { trigger: ph.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  // 6. about photo opens like a curtain (scrubbed)
+  gsap.fromTo('#reveal', { clipPath: 'inset(35% 25% 35% 25%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '#reveal', start: 'top 90%', end: 'center 50%', scrub: true } });
+  gsap.fromTo('#reveal img', { scale: 1.4 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#reveal', start: 'top bottom', end: 'bottom 40%', scrub: true } });
+
+  // 7. CTA headline grows and tracks out (scrubbed)
+  gsap.fromTo('#ctaH', { scale: .7, letterSpacing: '-.04em', opacity: .3 }, { scale: 1, letterSpacing: '.02em', opacity: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'top 25%', scrub: true } });
+
+  // scroll-triggered reveals
+  ScrollTrigger.batch('.rv', { start: 'top 88%', onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1, stagger: .1, ease: 'power3.out', overwrite: true }) });
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
