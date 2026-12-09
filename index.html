@@ -143,6 +143,85 @@ footer{background:var(--ink);color:#a59c90;border-top:1px solid #34302b;padding:
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a:hover{color:var(--paper)}
 
+
+/* header bag */
+.bagbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
+.bagbtn b{min-width:20px;height:20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.68rem;display:grid;place-items:center;letter-spacing:0;padding:0 6px;transition:transform .3s}
+.bagbtn b.bump{transform:scale(1.35);background:var(--clay)}
+/* SHOP */
+.shop{padding:110px 0 120px}
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:34px}
+.shop-head h2{font-size:clamp(3rem,7vw,6rem)}
+.shop-head p{color:var(--muted)}
+.shop-grid{display:grid;grid-template-columns:230px 1fr;gap:48px;align-items:stretch}
+.shop-grid>*{min-width:0}
+.side{position:relative}
+.side-in{position:sticky;top:100px}
+.fgroup{margin-bottom:30px}
+.fgroup h4{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.fgroup ul{list-style:none}
+.fgroup li button{display:flex;justify-content:flex-start;gap:6px;width:100%;background:none;border:0;text-align:left;padding:7px 0;font-size:.95rem;color:var(--ink);border-bottom:1px solid transparent;transition:color .25s}
+.fgroup li button small{color:var(--muted);margin-left:auto}
+.fgroup li button:hover{color:var(--clay)}
+.fgroup li button.on{font-weight:700}
+.fgroup li button.on::before{content:"— ";color:var(--clay)}
+.fgroup select{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:.9rem}
+.side-note{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 22px;align-content:start}
+.card{cursor:pointer}
+.card .ph{aspect-ratio:3/4;border-radius:2px}
+.card .ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .tag{position:absolute;z-index:2;top:12px;left:12px;background:var(--paper);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px}
+.card .add{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;border:0;background:var(--ink);color:var(--paper);padding:12px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(10px);transition:all .35s}
+.card:hover .add,.card:focus-within .add{opacity:1;transform:none}
+.card .add:hover{background:var(--clay)}
+.card .meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.card h3{font-weight:500;font-size:.98rem}
+.card .price{font-weight:600}
+.dots{display:flex;gap:6px;margin-top:6px}
+.dots i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.card.hide{display:none}
+.empty{grid-column:1/-1;color:var(--muted);padding:40px 0}
+/* bag drawer */
+.drawer{position:fixed;inset:0;z-index:120;visibility:hidden}
+.drawer.on{visibility:visible}
+.dback{position:absolute;inset:0;background:rgba(29,27,25,.45);opacity:0;transition:opacity .35s}
+.drawer.on .dback{opacity:1}
+.dpanel{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.drawer.on .dpanel{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:2rem}
+.x2{background:none;border:0;font-size:1.1rem}
+.dlist{flex:1;overflow:auto;padding:10px 24px}
+.ditem{display:grid;grid-template-columns:70px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ditem .ph{aspect-ratio:3/4;border-radius:2px}.ditem .ph .mono{font-size:1rem}
+.ditem h5{font-weight:600;font-size:.9rem}.ditem small{color:var(--muted);display:block;font-size:.8rem}
+.ditem .q{display:flex;align-items:center;gap:6px;margin-top:6px}
+.ditem .q button{width:26px;height:26px;border:1px solid var(--line);background:none}
+.ditem .rm{background:none;border:0;color:var(--muted);font-size:.75rem;text-decoration:underline}
+.dfoot{padding:20px 24px;border-top:1px solid var(--line)}
+.drow{display:flex;justify-content:space-between;font-size:1.05rem;margin-bottom:6px}
+.dfoot .note{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+.dempty{color:var(--muted);padding:40px 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:.85rem;z-index:130;opacity:0;transition:all .35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .shop-grid{grid-template-columns:1fr;gap:18px}
+  .side-in{position:static}
+  .side{position:sticky;top:72px;z-index:5;background:var(--paper);margin:0 -4%;padding:10px 4%;border-bottom:1px solid var(--line)}
+  .fgroup{margin:0}.fgroup h4,.side .fgroup:nth-child(2),.side .fgroup:nth-child(3),.side-note{display:none}
+  .fgroup ul#catList{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .fgroup ul#catList li button small{margin-left:0}
+  .fgroup ul#catList li button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 14px;gap:6px}
+  .fgroup ul#catList li button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .fgroup ul#catList li button.on::before{content:none}
+  .pgrid{gap:26px 14px}
+  .card .add{opacity:1;transform:none;padding:10px;font-size:.62rem}
+  .bagbtn span{display:none}
+}
+
 /* reveal on scroll */
 .fx .rv{opacity:0;transform:translateY(40px)}
 
@@ -196,9 +275,9 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
 
 <header id="hdr">
   <div class="wrap nav">
-    <ul><li><a href="#arrivals">New In</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#shop">Shop</a></li><li><a href="#about">About</a></li></ul>
+    <ul><li><a href="#shop">Shop</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#arrivals">Trending</a></li><li><a href="#about">About</a></li></ul>
     <a href="#top" class="brand">SOLENNE</a>
-    <div class="right"><a href="#" class="wa-link" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+    <div class="right"><button class="bagbtn" id="bagBtn" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><b id="bagCount">0</b></button></div>
   </div>
   <div class="prog" id="prog"></div>
 </header>
@@ -218,7 +297,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
     <div class="eyebrow" style="color:#fff">The Linen Edit</div>
     <h1 class="disp">Made for Malaysian days</h1>
     <p>Breathable linen, soft satin and modern kurung sets, made in small batches.</p>
-    <a href="#arrivals" class="btn">Shop New In</a>
+    <a href="#shop" class="btn">Shop Now</a>
   </div>
 </section>
 
@@ -228,13 +307,35 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   <div class="row r2 disp"><span>Small batches</span><span>Made to move</span><span>Small batches</span><span>Made to move</span><span>Small batches</span></div>
 </section>
 
-<!-- 3. NEW ARRIVALS: horizontal scroll -->
+<!-- 3. SHOP: sticky category sidebar + product grid -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head"><div><div class="eyebrow rv">Shop</div><h2 class="disp rv">The Collection</h2></div><p class="rv" id="shopCount">8 pieces</p></div>
+    <div class="shop-grid">
+      <aside class="side" aria-label="Filters">
+        <div class="side-in">
+          <div class="fgroup"><h4>Category</h4><ul id="catList"></ul></div>
+          <div class="fgroup"><h4>Price</h4><ul id="priceList">
+            <li><button data-price="all" class="on">All prices</button></li>
+            <li><button data-price="lt100">Under RM100</button></li>
+            <li><button data-price="gte100">RM100 and above</button></li></ul></div>
+          <div class="fgroup"><h4>Sort by</h4><select id="sortSel" aria-label="Sort products">
+            <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">New in</option></select></div>
+          <div class="side-note">Free size advice on WhatsApp before you pay.</div>
+        </div>
+      </aside>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TRENDING: horizontal scroll -->
 <section class="arrivals" id="arrivals">
   <div class="track" id="track">
     <div class="arr-intro">
-      <div class="eyebrow">Just landed</div>
-      <h2 class="disp">New<br>Arrivals</h2>
-      <p>Eight new pieces for warm days and long evenings. Tap any piece to choose your size and order on WhatsApp.</p>
+      <div class="eyebrow">Most loved</div>
+      <h2 class="disp">Trending<br>this week</h2>
+      <p>The pieces everyone is adding to their bag. Tap any piece to choose your colour and size.</p>
       <div class="hint"><b></b>Keep scrolling</div>
     </div>
     <!-- products injected by script -->
@@ -273,14 +374,14 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
 </section>
 
 <!-- 5. CATEGORIES: parallax -->
-<section class="cats" id="shop">
+<section class="cats" id="categories">
   <div class="wrap">
     <div class="look head" style="padding:0;margin-bottom:50px;text-align:center"><div class="eyebrow rv">Shop by category</div><h2 class="disp rv" style="font-size:clamp(3rem,7vw,6rem)">Find your piece</h2></div>
     <div class="grid">
-      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#dccab3"><img src="img/cat-dresses.jpg" alt="Dresses" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Dresses</b><span>From RM119</span></div></a>
-      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#ead6d0"><img src="img/cat-tops.jpg" alt="Tops and blouses" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Tops</b><span>From RM69</span></div></a>
-      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#b9b4aa"><img src="img/cat-bottoms.jpg" alt="Skirts and pants" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Bottoms</b><span>From RM89</span></div></a>
-      <a class="cat rv" href="#arrivals"><div class="ph" style="--tone:#c3cfbf"><img src="img/cat-modest.jpg" alt="Modest wear" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Modest</b><span>From RM169</span></div></a>
+      <a class="cat rv" href="#shop" data-cat="Dresses"><div class="ph" style="--tone:#dccab3"><img src="img/cat-dresses.jpg" alt="Dresses" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Dresses</b><span>From RM119</span></div></a>
+      <a class="cat rv" href="#shop" data-cat="Tops"><div class="ph" style="--tone:#ead6d0"><img src="img/cat-tops.jpg" alt="Tops and blouses" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Tops</b><span>From RM69</span></div></a>
+      <a class="cat rv" href="#shop" data-cat="Bottoms"><div class="ph" style="--tone:#b9b4aa"><img src="img/cat-bottoms.jpg" alt="Skirts and pants" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Bottoms</b><span>From RM89</span></div></a>
+      <a class="cat rv" href="#shop" data-cat="Modest"><div class="ph" style="--tone:#c3cfbf"><img src="img/cat-modest.jpg" alt="Modest wear" onerror="this.classList.add('miss')"></div><div class="lbl"><b>Modest</b><span>From RM169</span></div></a>
     </div>
   </div>
 </section>
@@ -313,6 +414,19 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
 
 <footer><div class="wrap"><div>© <span id="yr">2026</span> SOLENNE. All rights reserved.</div><div>Website by <a href="https://midzone.lifestyle/" target="_blank" rel="noopener">Midzone Lifestyle</a></div></div></footer>
 
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="dback" id="dback"></div>
+  <aside class="dpanel" role="dialog" aria-label="Shopping bag">
+    <div class="dhead"><h3 class="disp">Your Bag</h3><button class="x2" id="dclose" aria-label="Close bag">✕</button></div>
+    <div class="dlist" id="dlist"></div>
+    <div class="dfoot">
+      <div class="drow"><span>Subtotal</span><b id="dsub">RM0</b></div>
+      <p class="note">Delivery fee and payment details are confirmed on WhatsApp.</p>
+      <button class="btn dark" id="checkout" style="width:100%;justify-content:center">Checkout on WhatsApp</button>
+    </div>
+  </aside>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box">
     <button class="x" id="mx" aria-label="Close">✕</button>
@@ -323,7 +437,8 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
       <label>Colour</label><div class="opts" id="mcol"></div>
       <label>Size</label><div class="opts" id="msize"></div>
       <label>Quantity</label><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div>
-      <button class="btn dark" id="morder" style="justify-content:center;margin-top:10px">Order on WhatsApp</button>
+      <button class="btn dark" id="madd" style="justify-content:center;margin-top:10px">Add to bag</button>
+      <button class="btn" id="morder" style="justify-content:center">Order this now on WhatsApp</button>
       <p class="note">We'll confirm stock, delivery and payment on WhatsApp.</p>
     </div>
   </div>
@@ -347,6 +462,8 @@ const PRODUCTS = [
   {n:'Esme Slip Dress', c:'Dresses', p:119, img:'p8', tone:'#2f2c29', cols:['Black','Espresso','Emerald'], d:'A bias-cut satin slip dress with adjustable straps. Layer it or wear it on its own.'}
 ];
 const SIZES = ['XS','S','M','L','XL'];
+const SWATCH = {Oat:'#d9c7a8',Sage:'#a9b8a0',Black:'#1d1b19',Lilac:'#c8b6d8',Champagne:'#e8d6b5','Dusty Rose':'#d6a9a3',Navy:'#2c3550',White:'#f7f5f0',Sky:'#b8cfe0',Stone:'#b5afa5',Olive:'#7a7d5a',Blush:'#ecc8c0',Butter:'#f1e1a6',Camel:'#c19a6b',Cream:'#efe6d4',Grey:'#a4a29e',Espresso:'#4a3426',Emerald:'#2f6b55'};
+PRODUCTS.forEach((p, i) => { p.id = i; p.order = [3,6,1,7,4,0,5,2][i]; });
 const waURL = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('.wa-link').forEach(a => a.href = waURL("Hi SOLENNE, I'd like to ask about your clothes."));
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -373,11 +490,71 @@ function closeP() { modal.classList.remove('on'); document.body.style.overflow =
 document.getElementById('qm').onclick = () => { qty = Math.max(1, qty - 1); document.getElementById('qv').textContent = qty; };
 document.getElementById('qp').onclick = () => { qty = Math.min(10, qty + 1); document.getElementById('qv').textContent = qty; };
 document.getElementById('mx').onclick = closeP; modal.addEventListener('click', e => { if (e.target === modal) closeP(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') closeP(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeP(); closeBag(); } });
 document.getElementById('morder').onclick = () => { const p = PRODUCTS[cur];
   window.open(waURL(`Hi SOLENNE, I'd like to order:\n• ${p.n}\n• Colour: ${p.cols[col]}\n• Size: ${SIZES[size]}\n• Quantity: ${qty}\n• Price: RM${p.p * qty}`), '_blank', 'noopener'); };
-document.addEventListener('click', e => { const t = e.target.closest('.prod,[data-i]'); if (t && !e.target.closest('.modal')) openP(+t.dataset.i); });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('prod')) openP(+e.target.dataset.i); });
+document.addEventListener('click', e => { if (e.target.closest('.modal,.drawer,.side')) return; const t = e.target.closest('.prod,.card,[data-i]'); if (t) openP(+t.dataset.i); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && (e.target.classList.contains('prod') || e.target.classList.contains('card'))) openP(+e.target.dataset.i); });
+document.getElementById('madd').onclick = () => { const p = PRODUCTS[cur]; addToBag(cur, p.cols[col], SIZES[size], qty); closeP(); };
+
+
+// ===== SHOP: sidebar filters + product grid =====
+const grid = document.getElementById('pgrid'), CATS = ['All', 'Dresses', 'Tops', 'Bottoms', 'Modest'];
+let fCat = 'All', fPrice = 'all', fSort = 'featured';
+grid.innerHTML = PRODUCTS.map(p => `
+  <article class="card rv" data-i="${p.id}" tabindex="0" aria-label="${p.n}, RM${p.p}">
+    <div class="ph" style="--tone:${p.tone}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" onerror="this.classList.add('miss')"><div class="mono" ${p.tone === '#2f2c29' ? 'style="color:rgba(255,255,255,.25)"' : ''}>${p.n.split(' ')[0]}</div><button class="add" data-add="${p.id}">Quick add</button></div>
+    <div class="meta"><div><h3>${p.n}</h3><div class="dots">${p.cols.map(c => `<i style="background:${SWATCH[c] || '#ccc'}" title="${c}"></i>`).join('')}</div></div><div class="price">RM${p.p}</div></div>
+  </article>`).join('') + '<p class="empty" id="empty" hidden>No pieces match these filters.</p>';
+const catList = document.getElementById('catList');
+catList.innerHTML = CATS.map(c => `<li><button data-cat="${c}" class="${c === 'All' ? 'on' : ''}">${c} <small>${c === 'All' ? PRODUCTS.length : PRODUCTS.filter(p => p.c === c).length}</small></button></li>`).join('');
+function applyShop() {
+  const cards = [...grid.querySelectorAll('.card')];
+  const list = PRODUCTS.filter(p => (fCat === 'All' || p.c === fCat) && (fPrice === 'all' || (fPrice === 'lt100' ? p.p < 100 : p.p >= 100)));
+  const sorted = [...list].sort((a, b) => fSort === 'low' ? a.p - b.p : fSort === 'high' ? b.p - a.p : fSort === 'new' ? a.order - b.order : a.id - b.id);
+  cards.forEach(c => c.classList.add('hide'));
+  sorted.forEach(p => { const c = cards.find(x => +x.dataset.i === p.id); c.classList.remove('hide'); c.style.opacity = 1; c.style.transform = 'none'; grid.insertBefore(c, document.getElementById('empty')); });
+  document.getElementById('empty').hidden = sorted.length > 0;
+  document.getElementById('shopCount').textContent = sorted.length + (sorted.length === 1 ? ' piece' : ' pieces');
+  catList.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.cat === fCat));
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+catList.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fCat = b.dataset.cat; applyShop(); } });
+document.getElementById('priceList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fPrice = b.dataset.price; document.querySelectorAll('#priceList button').forEach(x => x.classList.toggle('on', x === b)); applyShop(); });
+document.getElementById('sortSel').addEventListener('change', e => { fSort = e.target.value; applyShop(); });
+document.querySelectorAll('.cat[data-cat]').forEach(a => a.addEventListener('click', () => { fCat = a.dataset.cat; applyShop(); }));
+
+// ===== BAG (kept in this browser) =====
+let bag = []; try { bag = JSON.parse(localStorage.getItem('solenne-bag') || '[]'); } catch (e) {}
+const saveBag = () => { try { localStorage.setItem('solenne-bag', JSON.stringify(bag)); } catch (e) {} };
+const drawer = document.getElementById('drawer');
+function toast(t) { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800); }
+function addToBag(id, colour, size, qty) {
+  const ex = bag.find(x => x.id === id && x.colour === colour && x.size === size);
+  if (ex) ex.qty = Math.min(10, ex.qty + qty); else bag.push({ id, colour, size, qty });
+  saveBag(); drawBag(); const b = document.getElementById('bagCount'); b.classList.add('bump'); setTimeout(() => b.classList.remove('bump'), 350);
+  toast(`Added: ${PRODUCTS[id].n} (${colour}, ${size})`);
+}
+function drawBag() {
+  const n = bag.reduce((a, x) => a + x.qty, 0), sub = bag.reduce((a, x) => a + x.qty * PRODUCTS[x.id].p, 0);
+  document.getElementById('bagCount').textContent = n; document.getElementById('dsub').textContent = 'RM' + sub;
+  document.getElementById('checkout').disabled = !bag.length;
+  document.getElementById('dlist').innerHTML = bag.length ? bag.map((x, k) => { const p = PRODUCTS[x.id]; return `
+    <div class="ditem"><div class="ph" style="--tone:${p.tone}"><img src="img/${p.img}.jpg" alt="" onerror="this.classList.add('miss')"></div>
+      <div><h5>${p.n}</h5><small>${x.colour} · Size ${x.size}</small><div class="q"><button data-dq="${k}" data-d="-1" aria-label="Less">−</button><span>${x.qty}</span><button data-dq="${k}" data-d="1" aria-label="More">+</button></div></div>
+      <div style="text-align:right"><b>RM${p.p * x.qty}</b><br><button class="rm" data-rm="${k}">Remove</button></div></div>`; }).join('') : '<p class="dempty">Your bag is empty.</p>';
+}
+function openBag() { drawer.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+function closeBag() { drawer.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+document.getElementById('bagBtn').onclick = openBag; document.getElementById('dclose').onclick = closeBag; document.getElementById('dback').onclick = closeBag;
+document.getElementById('dlist').addEventListener('click', e => { const q = e.target.closest('[data-dq]'), r = e.target.closest('[data-rm]');
+  if (q) { const x = bag[+q.dataset.dq]; x.qty += +q.dataset.d; if (x.qty < 1) bag.splice(+q.dataset.dq, 1); }
+  if (r) bag.splice(+r.dataset.rm, 1); if (q || r) { saveBag(); drawBag(); } });
+document.getElementById('checkout').onclick = () => { if (!bag.length) return;
+  const lines = bag.map((x, k) => { const p = PRODUCTS[x.id]; return `${k + 1}. ${p.n}, ${x.colour}, size ${x.size} × ${x.qty} = RM${p.p * x.qty}`; });
+  const sub = bag.reduce((a, x) => a + x.qty * PRODUCTS[x.id].p, 0);
+  window.open(waURL(`Hi SOLENNE, I'd like to order:\n${lines.join('\n')}\nSubtotal: RM${sub}\n\nName:\nDelivery address:`), '_blank', 'noopener'); };
+drawBag();
 
 // header
 const hdr = document.getElementById('hdr'); addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 40), { passive: true });
