@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOLENNE | Modern Everyday Fashion in Malaysia · Dresses, Linen & Modest Wear</title>
-<meta name="description" content="SOLENNE: effortless modern wear for Malaysian days. Linen dresses, blouses, wide pants, modern kurung sets and everyday innerwear in small batches. Order on WhatsApp.">
+<meta name="description" content="SOLENNE: effortless modern wear for Malaysian days. Linen dresses, blouses, wide pants, modern kurung sets and everyday innerwear in small batches. Shop online.">
 <meta property="og:title" content="SOLENNE — Effortless modern wear">
-<meta property="og:description" content="Linen dresses, blouses, wide pants and modern kurung sets. Order on WhatsApp.">
+<meta property="og:description" content="Linen dresses, blouses, wide pants and modern kurung sets. Shop online.">
 <meta property="og:image" content="img/hero.jpg">
 <meta name="theme-color" content="#f5f0e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -339,8 +339,6 @@ footer a:hover{color:var(--paper)}
 .qty span{width:36px;text-align:center}
 .box .x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);font-size:1rem;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .box .note{font-size:.78rem}
-.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(37,211,102,.6)}
-.wa svg{width:28px;height:28px;fill:#fff}
 
 /* without effects: arrivals becomes a swipe row */
 html:not(.fx) .track{overflow-x:auto;height:auto;padding:100px 6vw;scroll-snap-type:x mandatory}
@@ -364,6 +362,43 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   .hero .float{width:90px}
 }
 @media (prefers-reduced-motion:reduce){.cue{animation:none}}
+
+/* ===== AI shop assistant (demo) ===== */
+.alink{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+.chatfab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 .78rem 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -10px rgba(29,27,25,.6);transition:transform .3s,background .3s}
+.chatfab:hover{background:var(--clay);transform:translateY(-2px)}
+.chatfab svg{width:26px;height:26px;fill:var(--paper)}.chatfab .spk{fill:var(--clay)}.chatfab:hover .spk{fill:var(--ink)}
+.chatfab.hide{transform:scale(.6);opacity:0;pointer-events:none}
+.chat{position:fixed;right:20px;bottom:20px;z-index:90;width:380px;height:min(600px,calc(100vh - 40px));background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px -20px rgba(29,27,25,.45);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.97);transform-origin:100% 100%;pointer-events:none;transition:all .3s}
+.chat.on{opacity:1;transform:none;pointer-events:auto}
+.chat-hd{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);color:var(--paper)}
+.chat-hd .av{width:38px;height:38px;border-radius:50%;background:var(--clay);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.chat-hd b{display:block;font-size:.95rem}.chat-hd small{font-size:.72rem;opacity:.75;display:flex;align-items:center;gap:6px}
+.chat-hd small i{width:7px;height:7px;border-radius:50%;background:#7fcf8e}
+.chat-hd .x{margin-left:auto;background:none;border:0;color:var(--paper);font-size:1rem;cursor:pointer;width:32px;height:32px}
+.chat .demo-flag{position:static;margin:0;border-radius:0;background:var(--clay);color:#fff;font-size:.62rem;letter-spacing:.14em;text-align:center;padding:5px 10px}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.88rem;line-height:1.5}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--ink);color:var(--paper);border-bottom-right-radius:4px;align-self:flex-end}
+.msg.bot ul{margin:6px 0 0 18px}.msg.bot a{color:var(--clay);font-weight:600}
+.msg.typing{display:flex;gap:4px;padding:14px}.msg.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.pcards{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;align-self:stretch}
+.pc{flex:0 0 120px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.pc img{width:100%;height:120px;object-fit:cover;display:block;background:var(--sand)}
+.pc span{display:block;padding:6px 8px;font-size:.72rem;line-height:1.3}.pc b{display:block;font-size:.78rem}
+.pc:hover{border-color:var(--clay)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:500 .75rem 'Manrope',sans-serif;cursor:pointer;color:var(--ink)}
+.chips button:hover{border-color:var(--clay);color:var(--clay)}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.chat-in input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:.9rem;background:var(--paper);min-width:0}
+.chat-in input:focus{outline:2px solid var(--clay);outline-offset:-1px}
+.chat-in button{width:44px;height:44px;border-radius:50%;border:0;background:var(--clay);cursor:pointer;display:grid;place-items:center;flex:none}
+.chat-in svg{width:20px;height:20px;fill:#fff}
+@media (max-width:600px){.chat{right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0}.chatfab span{display:none}.chatfab{padding:14px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')</script>
 </head>
@@ -417,7 +452,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
             <li><button data-price="gte100">RM100 and above</button></li></ul></div>
           <div class="fgroup"><h4>Sort by</h4><select id="sortSel" aria-label="Sort products">
             <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">New in</option></select></div>
-          <div class="side-note">Free size advice on WhatsApp before you pay.</div>
+          <div class="side-note">Not sure of your size? <button class="alink ask-ai" type="button">Ask our shop assistant</button></div>
         </div>
       </aside>
       <div class="pgrid" id="pgrid"></div>
@@ -438,7 +473,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
     <div class="arr-end" id="arrEnd">
       <div class="eyebrow">Can't decide?</div>
       <h3 class="disp">Ask us for<br>a styling tip</h3>
-      <a href="#" class="btn dark wa-link" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <button class="btn dark ask-ai" type="button">Ask for a tip</button>
     </div>
   </div>
   <div class="counter" id="counter">01 / 08</div>
@@ -491,7 +526,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
       <div class="eyebrow rv">Our story</div>
       <h2 class="disp rv">Fewer pieces,<br><span class="ital">worn more often</span></h2>
       <p class="rv">SOLENNE makes easy, modern clothes for warm Malaysian days. We work in small batches with breathable fabrics like linen and soft satin, so every piece feels good from morning to night.</p>
-      <p class="rv">Order on WhatsApp and we'll help you choose the right size before you pay.</p>
+      <p class="rv">Shop online, and our assistant will help you choose the right size before you pay.</p>
       <div class="perks">
         <div class="rv"><b>Small batches</b>Limited runs, less waste</div>
         <div class="rv"><b>Size help</b>Ask us before you buy</div>
@@ -504,8 +539,8 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
 <!-- 7. CTA -->
 <section class="cta">
   <h2 class="disp" id="ctaH">Dress the moment</h2>
-  <p>New pieces every season. Message us to order or ask about sizes.</p>
-  <a href="#" class="btn wa-link" target="_blank" rel="noopener">Order on WhatsApp</a>
+  <p>New pieces every season. Shop online, and ask our assistant about sizes or delivery any time.</p>
+  <a href="#shop" class="btn">Shop now</a>
 </section>
 </main>
 
@@ -536,7 +571,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
     <p class="small" id="sglen"></p>
     <div class="finder"><b>Find my size</b><div><label for="sgin" id="sglab">Your bust (cm)</label><input id="sgin" type="number" inputmode="decimal" placeholder="e.g. 86"><span id="sgout"></span></div></div>
     <div class="howto"><b>How to measure</b><ul id="sghow"></ul></div>
-    <p class="small">Between sizes or unsure? <a href="#" class="wa-link" target="_blank" rel="noopener">Ask us on WhatsApp</a> before you buy.</p>
+    <p class="small">Between sizes or unsure? <button class="alink ask-ai" type="button">Ask our shop assistant</button> before you buy.</p>
   </div>
 </div>
 
@@ -636,13 +671,27 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
       <label>Quantity</label><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div>
       <button class="btn dark" id="madd" style="justify-content:center;margin-top:10px">Add to bag</button>
       <button class="btn trybtn" id="mtry" style="justify-content:center">✦ Try it on with AI <small>Demo</small></button>
-      <button class="btn" id="morder" style="justify-content:center">Order this now on WhatsApp</button>
-      <p class="note">We'll confirm stock, delivery and payment on WhatsApp.</p>
+      <p class="note">Questions about size or delivery? <button class="alink ask-ai" type="button">Ask our shop assistant</button></p>
     </div>
   </div>
 </div>
 
-<a class="wa wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<button class="chatfab" id="chatfab" type="button" aria-label="Open shop assistant chat" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path class="spk" d="M12 6.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span>Ask SOLENNE</span></button>
+
+<section class="chat" id="chat" role="dialog" aria-label="SOLENNE shop assistant" aria-hidden="true">
+  <div class="chat-hd">
+    <div class="av">S</div>
+    <div><b>SOLENNE assistant</b><small><i></i>Products · sizes · delivery · orders</small></div>
+    <button class="x" id="chatx" aria-label="Close chat">✕</button>
+  </div>
+  <div class="demo-flag">AI CHAT DEMO · scripted replies · nothing is sent anywhere</div>
+  <div class="chat-log" id="chatlog" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="chat-in" id="chatform" autocomplete="off">
+    <input id="chatq" maxlength="200" placeholder="Ask about a product, size, delivery…" aria-label="Your question">
+    <button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l2.5 7L15 12l-9.5 1.5z"/></svg></button>
+  </form>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -677,7 +726,7 @@ document.getElementById('arrEnd').insertAdjacentHTML('beforebegin', PRODUCTS.sli
     <div class="meta"><div><h3>${p.n}</h3><small>${p.c} · ${p.cols.length} colours</small></div><div class="price">RM${p.p}</div></div>
   </article>`).join(''));
 
-// quick view + WhatsApp order
+// quick view
 const modal = document.getElementById('modal'); let cur = 0, col = 0, size = 2, qty = 1;
 function opts(el, list, sel, cb) { el.innerHTML = list.map((x, i) => `<button type="button" class="${i === sel ? 'on' : ''}">${x}</button>`).join(''); [...el.children].forEach((b, i) => b.onclick = () => { cb(i); [...el.children].forEach((x, j) => x.classList.toggle('on', j === i)); }); }
 function openP(i) {
@@ -695,8 +744,6 @@ document.getElementById('qm').onclick = () => { qty = Math.max(1, qty - 1); docu
 document.getElementById('qp').onclick = () => { qty = Math.min(10, qty + 1); document.getElementById('qv').textContent = qty; };
 document.getElementById('mx').onclick = closeP; modal.addEventListener('click', e => { if (e.target === modal) closeP(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.getElementById('sizes').classList.contains('on')) { document.getElementById('sizes').classList.remove('on'); return; } closeP(); closeBag(); closeTry(); if (!document.getElementById('p2').classList.contains('on')) closePay(); } });
-document.getElementById('morder').onclick = () => { const p = PRODUCTS[cur];
-  window.open(waURL(`Hi SOLENNE, I'd like to order:\n• ${p.n}\n• Colour: ${p.cols[col]}\n• Size: ${SIZES[size]}\n• Quantity: ${qty}\n• Price: RM${p.p * qty}`), '_blank', 'noopener'); };
 document.addEventListener('click', e => { if (e.target.closest('.modal,.drawer,.side')) return; const t = e.target.closest('.prod,.card,[data-i]'); if (t) openP(+t.dataset.i); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && (e.target.classList.contains('prod') || e.target.classList.contains('card'))) openP(+e.target.dataset.i); });
 document.getElementById('madd').onclick = () => { const p = PRODUCTS[cur]; addToBag(cur, p.cols[col], SIZES[size], qty); closeP(); };
@@ -798,7 +845,7 @@ function findSize() {
   const v = sgUnit === 'cm' ? raw : raw * 2.54;
   const top = x => parseFloat(String(x).split('–').pop());
   const sz = Object.keys(ch.rows).find(k => v <= top(ch.rows[k][ch.key]) + (typeof ch.rows[k][ch.key] === 'number' ? 2 : 0));
-  out.textContent = sz ? `We suggest size ${sz}` : 'Larger than XL: ask us on WhatsApp';
+  out.textContent = sz ? `We suggest size ${sz}` : 'Larger than XL: ask our shop assistant';
   if (sz) document.querySelector(`#sgtable tr[data-sz="${sz}"]`).classList.add('hit');
 }
 function openSizes() {
@@ -848,7 +895,8 @@ document.getElementById('pgo').onclick = () => {
   document.getElementById('pmsg').textContent = msgs[0];
   const t = setInterval(() => { k++; if (k < msgs.length) document.getElementById('pmsg').textContent = msgs[k]; else {
     clearInterval(t);
-    document.getElementById('pno').textContent = 'SOL-DEMO-' + String(Date.now()).slice(-5);
+    const ono = 'SOL-DEMO-' + String(Date.now()).slice(-5); document.getElementById('pno').textContent = ono;
+    try { const os = JSON.parse(localStorage.getItem('solenne-orders') || '[]'); os.unshift({ no: ono, t: Date.now(), total, ship: shipTxt, state: f.elements.state ? f.elements.state.value : '', items: bag.map(x => `${PRODUCTS[x.id].n} (${x.colour}, ${x.size}) × ${x.qty}`) }); localStorage.setItem('solenne-orders', JSON.stringify(os.slice(0, 10))); } catch (e) {}
     document.getElementById('prec').innerHTML = lines + `<div class="tot"><span>Delivery</span><span>${shipTxt}</span></div><div class="tot"><span>Paid by</span><span>${pm}</span></div><div class="tot big"><span>Total</span><span>${total}</span></div>`;
     bag = []; saveBag(); drawBag(); pStep(3);
   } }, 1100);
@@ -948,6 +996,149 @@ else if (root.classList.contains('fx')) {
   // scroll-triggered reveals
   ScrollTrigger.batch('.rv', { start: 'top 88%', onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1, stagger: .1, ease: 'power3.out', overwrite: true }) });
   addEventListener('load', () => ScrollTrigger.refresh());
+}
+
+// ===== AI SHOP ASSISTANT (DEMO) =====
+// Scripted replies that run in the browser: no AI cost, nothing is sent anywhere.
+// Live version: the same rules go in a system prompt for a small AI model behind a Cloudflare Function.
+const chat = document.getElementById('chat'), chatlog = document.getElementById('chatlog'), chatq = document.getElementById('chatq'), chipsEl = document.getElementById('chips'), fab = document.getElementById('chatfab');
+let chatCtx = { prod: null }, chatStarted = false;
+const RETURNS_DAYS = 7;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CHIPS0 = ['Find a dress', 'What size am I?', 'Delivery fees', 'Track my order', 'Returns'];
+function chips(list) { chipsEl.innerHTML = list.map(c => `<button type="button">${esc(c)}</button>`).join(''); }
+chipsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+function bubble(html, who) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; chatlog.appendChild(d); chatlog.scrollTop = chatlog.scrollHeight; return d; }
+function cards(list) {
+  const d = document.createElement('div'); d.className = 'pcards';
+  d.innerHTML = list.map(p => `<button class="pc" type="button" data-pc="${p.id}"><img src="img/${p.img}.jpg" alt="" loading="lazy"><span><b>${esc(p.n)}</b>RM${p.p} · ${p.cols.length} colours</span></button>`).join('');
+  chatlog.appendChild(d); chatlog.scrollTop = chatlog.scrollHeight;
+}
+chatlog.addEventListener('click', e => { const b = e.target.closest('[data-pc]'); if (b) { if (innerWidth <= 600) closeChat(); openP(+b.dataset.pc); } });
+function botSay(r) {
+  const t = bubble('<i></i><i></i><i></i>', 'bot typing');
+  setTimeout(() => { t.remove(); bubble(r.html, 'bot'); if (r.cards && r.cards.length) cards(r.cards); chips(r.chips || CHIPS0); }, 550 + Math.min(900, r.html.length * 3));
+}
+function ask(q) { q = q.trim(); if (!q) return; bubble(esc(q), 'me'); chatq.value = ''; botSay(reply(q)); }
+document.getElementById('chatform').addEventListener('submit', e => { e.preventDefault(); ask(chatq.value); });
+function openChat(q) {
+  chat.classList.add('on'); chat.setAttribute('aria-hidden', 'false'); fab.classList.add('hide'); fab.setAttribute('aria-expanded', 'true');
+  if (!chatStarted) { chatStarted = true; bubble("Hi! I'm the SOLENNE shop assistant. I can help you find a piece, pick your size, and answer questions about delivery, payment, returns and your order.", 'bot'); chips(CHIPS0); }
+  if (q) ask(q); else setTimeout(() => chatq.focus({ preventScroll: true }), 300);
+}
+function closeChat() { chat.classList.remove('on'); chat.setAttribute('aria-hidden', 'true'); fab.classList.remove('hide'); fab.setAttribute('aria-expanded', 'false'); }
+fab.onclick = () => openChat();
+document.getElementById('chatx').onclick = closeChat;
+addEventListener('keydown', e => { if (e.key === 'Escape' && chat.classList.contains('on') && !document.querySelector('.modal.on')) closeChat(); });
+document.addEventListener('click', e => { const b = e.target.closest('.ask-ai'); if (!b) return; e.preventDefault();
+  const inModal = b.closest('#modal,#sizes'); if (inModal) { document.getElementById('sizes').classList.remove('on'); closeP(); }
+  openChat(inModal ? `What size should I get for the ${PRODUCTS[cur].n}?` : null); });
+
+// --- understanding the question ---
+const has = (q, re) => re.test(q);
+const OFF = /\b(weather|politic\w*|election|president|prime minister|news|football|movie|film|song|lyrics|recipe|cook\w*|homework|math\w*|equation|code|coding|python|javascript|program\w*|bitcoin|crypto|stock market|invest\w*|loan|religio\w*|joke|poem|story|essay|translate|game|horoscope|medical|doctor|lawyer|visa)\b/;
+const SHOP = /dress|gaun|skirt|pant|seluar|trouser|top|blouse|shirt|baju|cardigan|kurung|modest|raya|bra|panty|panties|brief|underwear|innerwear|camisole|cami|slip|linen|satin|cotton|size|saiz|fit|bust|waist|hip|cm|inch|ship|deliver|postage|pos\b|courier|order|track|status|pay|fpx|card|ewallet|e-wallet|duitnow|tng|grab|cod|return|exchange|refund|tukar|stock|colou?r|warna|price|harga|rm\s?\d|cheap|murah|small|big|tight|loose|sale|discount|voucher|promo|wash|care|fabric|material|new|best|bag|cart|measure|ukur|checkout|sabah|sarawak|labuan|johor|penang|selangor|kl\b|kuala|melaka|perak|pahang|kedah|kelantan|terengganu|perlis|putrajaya|negeri|衣|裙|裤|尺码|码|运费|配送|订单|付款|退|内衣|价格/;
+const KIND = [[/skirt|半身裙/, /Skirt/], [/\bpants?\b|seluar(?! dalam)|trouser|裤/, /Pants/], [/blouse/, /Blouse/], [/\bshirt\b/, /Shirt/], [/cardigan/, /Cardigan/], [/kurung|raya|muslimah|modest/, /Kurung/], [/bralette|\bbra\b|胸罩|文胸/, /Bralette/], [/panty|panties|brief|underwear|seluar dalam/, /Brief|Panty/], [/camisole|\bcami\b/, /Camisole/], [/slip dress/, /Slip/]];
+const CATQ = [[/dress|gaun|连衣裙/, 'Dresses'], [/\btops?\b|baju/, 'Tops'], [/bottoms?/, 'Bottoms'], [/innerwear|lingerie|pakaian dalam|内衣/, 'Innerwear']];
+function findProducts(q) {
+  let list = PRODUCTS.filter(p => q.includes(p.n.split(' ')[0].toLowerCase()));
+  if (!list.length) for (const [re, name] of KIND) if (re.test(q)) list = list.concat(PRODUCTS.filter(p => name.test(p.n) && !list.includes(p)));
+  if (!list.length) for (const [re, c] of CATQ) if (re.test(q)) list = list.concat(PRODUCTS.filter(p => p.c === c));
+  const colour = Object.keys(SWATCH).find(c => q.includes(c.toLowerCase()));
+  const under = q.match(/(?:under|below|less than|bawah|within|max|budget)\s*rm?\s*(\d{2,3})/), cheap = /cheap|murah|affordable|便宜/.test(q);
+  let base = list.length ? list : (colour || under || cheap || /best ?sell|popular|new|latest|recommend|suggest|cadang/.test(q) ? PRODUCTS.slice() : []);
+  if (colour) base = base.filter(p => p.cols.some(c => c.toLowerCase() === colour.toLowerCase()));
+  if (under) base = base.filter(p => p.p <= +under[1]); else if (cheap) base = base.filter(p => p.p < 70);
+  if (/best ?sell|popular/.test(q) && !list.length) base = base.filter(p => p.tag);
+  if (/\bnew\b|latest|baru/.test(q) && !list.length) base = base.filter(p => p.tag === 'New');
+  return { list: base, colour, under };
+}
+function measures(q) {
+  const inch = /inch|\bin\b|"/.test(q), conv = v => inch || v < 55 ? Math.round(v * 2.54) : v, m = {};
+  const grab = re => { const x = q.match(re); return x ? conv(+x[1]) : null; };
+  m.bust = grab(/(?:bust|chest|dada|胸围?)\D{0,6}(\d{2,3}(?:\.\d)?)/) ?? grab(/(\d{2,3}(?:\.\d)?)\s*(?:cm|inch|in)?\s*(?:bust|chest|dada)/);
+  m.waist = grab(/(?:waist|pinggang|腰围?)\D{0,6}(\d{2,3}(?:\.\d)?)/) ?? grab(/(\d{2,3}(?:\.\d)?)\s*(?:cm|inch|in)?\s*(?:waist|pinggang)/);
+  m.hip = grab(/(?:hips?|pinggul|punggung|臀围?)\D{0,6}(\d{2,3}(?:\.\d)?)/) ?? grab(/(\d{2,3}(?:\.\d)?)\s*(?:cm|inch|in)?\s*(?:hips?|pinggul)/);
+  if (m.bust == null && m.waist == null && m.hip == null) { const n = q.match(/\b(\d{2,3}(?:\.\d)?)\s*(cm|inch|in)\b/); if (n) m.one = conv(+n[1]); }
+  return m;
+}
+function pickSize(type, m) {
+  const ch = CHARTS[type], keys = Object.keys(ch.rows), top = x => parseFloat(String(x).split('–').pop()) + (typeof x === 'number' ? 2 : 0);
+  const want = ch.cols.map(c => m[c.toLowerCase()] ?? (c === 'Underbust' ? null : null));
+  if (!want.some(v => v != null)) return null;
+  const sz = keys.find(k => ch.rows[k].every((x, i) => want[i] == null || want[i] <= top(x)));
+  return sz || 'above XL';
+}
+const fmtShip = () => `Standard delivery: <b>RM8</b> West Malaysia (2–4 working days), <b>RM15</b> Sabah, Sarawak & Labuan (5–7 working days). <b>Free standard delivery from RM${FREE_OVER}</b>.<br>Express: RM15 West / RM25 East (1–3 working days).`;
+function reply(raw) {
+  const q = raw.toLowerCase().replace(/\s+/g, ' ');
+  const prods = findProducts(q), p0 = prods.list.length === 1 ? prods.list[0] : null; if (p0) chatCtx.prod = p0;
+  if (/^(hi|hello|hey|hai|helo|salam|assalam\w*|你好|哈喽|good (morning|afternoon|evening))\b/.test(q) && q.length < 25)
+    return { html: 'Hi there! What are you shopping for today? I can suggest pieces, check sizes, or explain delivery and payment.' };
+  if (/^(thanks?|thank you|tq|terima kasih|谢谢|ok|okay|noted)\b/.test(q) && q.length < 25) return { html: "You're welcome! Anything else about your order or our pieces?" };
+  // stay on topic
+  if (has(q, OFF) || (!has(q, SHOP) && !prods.list.length && !/human|staff|person|admin|agent|call|whatsapp|contact|hubungi|人工|客服/.test(q)))
+    return { html: "Sorry, I can only help with shopping at SOLENNE: our pieces, sizes, delivery, payment, orders and returns. What can I help you find?" };
+  // order status
+  const no = raw.match(/SOL-?DEMO-?(\d{3,6})/i);
+  if (no || /track|status|where is my|my order|order number|parcel|pesanan|订单|物流|tracking/.test(q)) {
+    let os = []; try { os = JSON.parse(localStorage.getItem('solenne-orders') || '[]'); } catch (e) {}
+    const o = no ? os.find(x => x.no.endsWith(no[1])) : os[0];
+    if (!o) return no ? { html: `I can't find order <b>${esc(no[0].toUpperCase())}</b>. Please check the number in your order confirmation.` } : { html: 'Sure! Please send your order number. It looks like <b>SOL-12345</b> and is on your order confirmation.', chips: ['Delivery fees', 'Returns'] };
+    const mins = (Date.now() - o.t) / 60000, st = mins < 60 ? ['Paid', "We're packing your order. It ships within 1–2 working days."] : mins < 2880 ? ['Shipped', 'Your parcel is with the courier. Tracking number: <b>DEMO' + o.no.slice(-5) + 'MY</b>.'] : ['Delivered', 'Your parcel has been delivered.'];
+    return { html: `Order <b>${esc(o.no)}</b>: <b>${st[0]}</b>. ${st[1]}<ul>${o.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>Total ${esc(o.total)}.` };
+  }
+  // size
+  const m = measures(q);
+  if (/size|saiz|fit|bust|waist|hip|cm\b|inch|ukuran|尺码|码数|穿什么码|muat|runs? (small|big|large)|ketat|longgar|loose|tight/.test(q) || m.bust || m.waist || m.hip) {
+    const prod = p0 || chatCtx.prod, type = prod ? FIT[prod.id][0] : null;
+    if (m.one != null) { if (type) m[CHARTS[type].cols[CHARTS[type].key].toLowerCase()] = m.one; else m.bust = m.one; }
+    if (prod && /run|true to size|small|big|besar|kecil|fit\b|ketat|loose|longgar/.test(q) && !(m.bust || m.waist || m.hip))
+      return { html: `<b>${esc(prod.n)}</b>: ${esc(FIT[prod.id][1])}${FIT[prod.id][2] ? ' ' + esc(FIT[prod.id][2]) : ''}`, chips: ['What size am I?', 'Delivery fees'] };
+    if (!(m.bust || m.waist || m.hip)) {
+      const need = type ? CHARTS[type].cols.join(' and ').toLowerCase() : 'bust, waist and hip';
+      return { html: `Happy to help${prod ? ` with the <b>${esc(prod.n)}</b>` : ''}! Tell me your ${need} in cm, for example: <i>bust 88, waist 72${type === 'bottom' || !type ? ', hip 96' : ''}</i>.`, chips: ['Bust 88 waist 72', 'Waist 70 hip 96', 'How do I measure?'] };
+    }
+    if (prod) {
+      const sz = pickSize(type, m);
+      return sz === 'above XL' ? { html: `Your measurements are above our XL for the <b>${esc(prod.n)}</b>. Our team can check other options for you: <a href="${waURL('Hi SOLENNE, I need help with sizing for ' + prod.n)}" target="_blank" rel="noopener">chat with staff</a>.` }
+        : sz ? { html: `For the <b>${esc(prod.n)}</b>, I suggest <b>size ${sz}</b>. ${esc(FIT[prod.id][1])}`, cards: [prod], chips: ['Delivery fees', 'Returns', 'Find a dress'] }
+        : { html: `For the <b>${esc(prod.n)}</b> I need your ${CHARTS[type].cols.join(' and ').toLowerCase()}.` };
+    }
+    const t = pickSize('top', m), b = pickSize('bottom', m), out = [];
+    if (t) out.push(`Dresses & tops: <b>${t === 'above XL' ? 'above XL' : 'size ' + t}</b>`); if (b) out.push(`Skirts & pants: <b>${b === 'above XL' ? 'above XL' : 'size ' + b}</b>`);
+    return { html: `Based on that:<ul>${out.map(x => `<li>${x}</li>`).join('')}</ul>Fit varies by piece, so tell me which item you like and I'll double-check.`, chips: ['Find a dress', 'Show me pants', 'Delivery fees'] };
+  }
+  if (/measure|ukur|怎么量/.test(q)) return { html: 'Use a soft tape measure over light clothing:<ul><li><b>Bust:</b> around the fullest part of your chest</li><li><b>Waist:</b> around the narrowest part</li><li><b>Hip:</b> around the fullest part, feet together</li></ul>Then send me the numbers in cm.' };
+  // delivery
+  if (/ship|deliver|postage|\bpos\b|courier|penghantaran|运费|配送|送货|how long|berapa lama|arrive|sampai|sabah|sarawak|labuan/.test(q)) {
+    const st = STATES.find(x => q.includes(x.toLowerCase()));
+    if (st) { const east = EAST.includes(st); return { html: `Delivery to <b>${st}</b>: standard <b>RM${east ? 15 : 8}</b> (${east ? '5–7' : '2–4'} working days), free from RM${FREE_OVER}. Express RM${east ? 25 : 15} (${east ? '2–3' : '1–2'} working days).` }; }
+    return { html: fmtShip() + '<br>We ship anywhere in Malaysia. Which state are you in?', chips: ['Selangor', 'Sabah', 'Penang', 'Johor'] };
+  }
+  if (STATES.find(x => q === x.toLowerCase())) return reply('delivery to ' + q);
+  // payment
+  if (/pay|fpx|card|visa|master|e-?wallet|tng|touch|grab|boost|duitnow|cod|cash|bayar|付款|支付|installment|ansuran|bnpl|atome/.test(q))
+    return { html: 'You can pay at checkout with <b>online banking (FPX)</b>, <b>credit/debit card</b>, <b>e-wallet</b> (Touch \'n Go, GrabPay, Boost) or <b>DuitNow QR</b>. Cash on delivery is not available.', chips: ['Delivery fees', 'Returns'] };
+  // returns
+  if (/return|exchange|refund|tukar|pulang|退|换/.test(q))
+    return { html: `You can exchange for another size or colour within <b>${RETURNS_DAYS} days</b> of delivery, if the piece is unworn with tags on. Refunds go back to your original payment method.<br><b>Innerwear can't be returned</b> for hygiene reasons, unless it arrives faulty.` };
+  // care / fabric
+  if (/wash|care|iron|fabric|material|kain|linen|satin|cotton|modal|洗/.test(q) && !prods.list.length)
+    return { html: 'Care tips:<ul><li><b>Linen:</b> cold gentle wash, dry in shade, iron while slightly damp</li><li><b>Satin:</b> hand wash cold, don\'t wring</li><li><b>Innerwear:</b> wash in a mesh bag, no dryer</li></ul>' };
+  // promos
+  if (/voucher|discount|promo|sale|diskaun|code|优惠/.test(q)) return { html: `There's no promo code right now, but standard delivery is <b>free from RM${FREE_OVER}</b>. Follow us for 11.11 and 12.12 deals!` };
+  // human
+  if (/human|staff|person|admin|agent|call|whatsapp|contact|hubungi|人工|客服/.test(q)) return { html: `Of course. You can <a href="${waURL("Hi SOLENNE, I'd like to talk to someone.")}" target="_blank" rel="noopener">chat with our team on WhatsApp</a> (Mon–Sat, 10am–7pm).` };
+  // products
+  if (prods.list.length) {
+    const L = prods.list.slice(0, 6);
+    if (p0 && /colou?r|warna|颜色|stock|available|ada/.test(q)) return { html: `The <b>${esc(p0.n)}</b> (RM${p0.p}) comes in ${p0.cols.join(', ')}. Sizes XS to XL. Tap it to choose your colour and size.`, cards: [p0], chips: ['What size am I?', 'Delivery fees'] };
+    if (p0) return { html: `<b>${esc(p0.n)}</b>, RM${p0.p}. ${esc(p0.d)} Colours: ${p0.cols.join(', ')}.`, cards: [p0], chips: [`What size for the ${p0.n.split(' ')[0]}?`, 'Delivery fees', 'Returns'] };
+    return { html: `Here ${L.length === 1 ? 'is 1 piece' : `are ${L.length} pieces`}${prods.colour ? ` in ${prods.colour}` : ''}${prods.under ? ` under RM${prods.under[1]}` : ''}. Tap one to see colours and sizes.`, cards: L, chips: ['What size am I?', 'Delivery fees', 'Show me innerwear'] };
+  }
+  if (prods.colour || prods.under) return { html: "I couldn't find a piece that matches that. Try another colour or budget, or browse the shop above.", chips: ['Find a dress', 'Under RM80', 'Best sellers'] };
+  return { html: 'I can help with our pieces, sizes, delivery, payment, orders and returns. Could you tell me a bit more about what you need?' };
 }
 </script>
 </body>
