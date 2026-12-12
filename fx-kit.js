@@ -33,10 +33,21 @@
   }
 
   // ---------- kinetic type: wrap words (characters for Chinese) ----------
-  function split(el, lang) {
-    const text = el.textContent, parts = lang === 'zh' ? [...text].reduce((a, c) => { if (a.length && /[，。、！？；：,.!?;:」』）》%]/.test(c)) a[a.length - 1] += c; else a.push(c); return a; }, []) : text.split(/(\s+)/);
-    el.innerHTML = parts.map(p => /^\s+$/.test(p) ? p : `<span class="w"><span class="wi">${p.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span></span>`).join('');
+  function split(el, lang) { // keeps <br> and inline tags (e.g. <span class="ital">), wraps the words inside them
+    const words = text => {
+      const parts = lang === 'zh' ? [...text].reduce((a, c) => { if (a.length && /[，。、！？；：,.!?;:」』）》%]/.test(c) && !/^\s+$/.test(a[a.length - 1])) a[a.length - 1] += c; else a.push(c); return a; }, []) : text.split(/(\s+)/);
+      return parts.map(p => !p ? '' : /^\s+$/.test(p) ? p : `<span class="w"><span class="wi">${p.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span></span>`).join('');
+    };
+    const walk = node => [...node.childNodes].map(n => {
+      if (n.nodeType === 3) return words(n.nodeValue);
+      if (n.nodeType !== 1) return '';
+      if (n.classList && n.classList.contains('w')) return walk(n.querySelector('.wi') || n); // already split once
+      if (n.nodeName === 'BR') return '<br>';
+      const c = n.cloneNode(false); c.innerHTML = walk(n); return c.outerHTML;
+    }).join('');
+    el.innerHTML = walk(el);
   }
+
 
   // ---------- particles: themed shapes drifting, rising or falling; shy of the pointer ----------
   // opts: count, colors[], shape('rect'|'dot'|'leaf'|'petal'|'coin'|'spark'|'bubble'|'steam'), dir('down'|'up'|'float'),
@@ -180,10 +191,10 @@
     }
     function doEl(el) {
       if (el.closest && el.closest('[data-noi18n],.mz-bar')) return;
-      if (el.dataset && el.dataset.zh != null && !el.classList.contains('kt')) { // whole-element translation (markup allowed)
+      if (el.dataset && el.dataset.zh != null) { // whole-element translation (markup allowed)
         if (el.__enh == null) el.__enh = el.innerHTML;
         const html = lang === 'en' ? el.__enh : (el.dataset[lang] ?? el.__enh); const out = window.MZ_SWAP ? window.MZ_SWAP(html) : html;
-        if (el.innerHTML !== out) el.innerHTML = out; el.__outh = out; return;
+        if (el.__outh !== out || el.innerHTML !== out) { el.innerHTML = out; if (el.classList.contains('kt')) split(el, lang); } el.__outh = out; return;
       }
       el.__ena = el.__ena || {}; el.__outa = el.__outa || {};
       for (const a of ATTRS) { const v = el.getAttribute(a); if (v == null) continue;

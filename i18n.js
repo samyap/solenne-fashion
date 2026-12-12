@@ -31,7 +31,7 @@ window.SOL_DICT = {
   'Look 04 · Dinner date': D('Gaya 04 · Makan malam', '造型 04 · 晚餐约会'), 'After dark': D('Selepas senja', '入夜之后'),
   'The Esme slip dress with the Dara knit cardigan over the shoulders for air-conditioned restaurants.': D('Gaun slip Esme dengan kardigan kait Dara di bahu untuk restoran berhawa dingin.', 'Esme 吊带裙，肩上搭 Dara 针织开衫，冷气餐厅也不怕。'),
   'Shop by category': D('Beli ikut kategori', '按类别选购'), 'Find your piece': D('Cari pilihan anda', '找到你的那一件'),
-  'Our story': D('Kisah kami', '我们的故事'), 'Fewer pieces,': D('Kurang pakaian,', '少买几件，'), 'worn more often': D('lebih kerap dipakai', '穿得更常'),
+  'Our story': D('Kisah kami', '我们的故事'), 'Fewer pieces,': D('Kurang pakaian,', '少买几件，'), 'worn more often': D('lebih kerap dipakai', '每件都常穿'),
   'SOLENNE makes easy, modern clothes for warm Malaysian days. We work in small batches with breathable fabrics like linen and soft satin, so every piece feels good from morning to night.': D('SOLENNE menghasilkan pakaian moden yang mudah untuk cuaca panas Malaysia. Kami bekerja dalam kuantiti kecil dengan fabrik bernafas seperti linen dan satin lembut, supaya setiap pakaian selesa dari pagi hingga malam.', 'SOLENNE 为炎热的马来西亚日子制作轻松的现代服装。我们小批量生产，选用亚麻、柔软缎面等透气面料，让每一件从早到晚都舒服。'),
   'Shop online, and our assistant will help you choose the right size before you pay.': D('Beli dalam talian, dan pembantu kami akan membantu anda memilih saiz yang betul sebelum bayar.', '网上选购，付款前我们的店员会帮你选对尺码。'),
   'Limited runs, less waste': D('Kuantiti terhad, kurang pembaziran', '限量生产，减少浪费'), 'Size help': D('Bantuan saiz', '尺码帮助'), 'Ask us before you buy': D('Tanya kami sebelum membeli', '购买前先问我们'),
