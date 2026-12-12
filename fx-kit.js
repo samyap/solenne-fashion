@@ -34,7 +34,7 @@
 
   // ---------- kinetic type: wrap words (characters for Chinese) ----------
   function split(el, lang) {
-    const text = el.textContent, parts = lang === 'zh' ? [...text] : text.split(/(\s+)/);
+    const text = el.textContent, parts = lang === 'zh' ? [...text].reduce((a, c) => { if (a.length && /[，。、！？；：,.!?;:」』）》%]/.test(c)) a[a.length - 1] += c; else a.push(c); return a; }, []) : text.split(/(\s+)/);
     el.innerHTML = parts.map(p => /^\s+$/.test(p) ? p : `<span class="w"><span class="wi">${p.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span></span>`).join('');
   }
 
