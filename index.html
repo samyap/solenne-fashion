@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(/[?&]d=/.test(location.search))document.documentElement.classList.add("mz-wait")</script><style>.mz-wait body{opacity:0}.brand small{display:block;font-size:.55em;letter-spacing:.2em;opacity:.7;margin-top:2px}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOLENNE | Modern Everyday Fashion in Malaysia · Dresses, Linen & Modest Wear</title>
@@ -11,7 +13,7 @@
 <meta name="theme-color" content="#f5f0e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Noto+Serif+SC:wght@500&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ClothingStore","name":"SOLENNE","description":"Modern everyday fashion: linen dresses, blouses, wide pants and modern kurung sets.","areaServed":"Malaysia","priceRange":"RM39 - RM169","telephone":"+60146551155"}
 </script>
@@ -24,7 +26,7 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer}
 .wrap{width:min(1240px,92%);margin:0 auto}
-.disp{font-family:'Italiana',serif;font-weight:400;letter-spacing:.02em;line-height:.95}
+.disp{font-family:'Italiana','Noto Serif SC',serif;font-weight:400;letter-spacing:.02em;line-height:.95}
 .ital{font-family:'Playfair Display',serif;font-style:italic;font-weight:500}
 .eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;border:1px solid var(--ink);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;transition:all .3s}
@@ -399,6 +401,32 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
 .chat-in button{width:44px;height:44px;border-radius:50%;border:0;background:var(--clay);cursor:pointer;display:grid;place-items:center;flex:none}
 .chat-in svg{width:20px;height:20px;fill:#fff}
 @media (max-width:600px){.chat{right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0}.chatfab span{display:none}.chatfab{padding:14px}}
+
+/* language switch */
+.right{display:flex;align-items:center;gap:18px}
+.lang{display:flex;border:1px solid currentColor;border-radius:999px;padding:2px;font-size:.68rem;letter-spacing:.08em}
+.lang button{background:none;border:0;color:inherit;padding:4px 9px;border-radius:999px;opacity:.65}
+.lang button.on{background:var(--ink);color:var(--paper);opacity:1}
+header:not(.solid) .lang{color:var(--ink)}
+@media(max-width:600px){.lang button{padding:4px 7px}.bagbtn span{display:none}}
+header{top:var(--mzbar,0px)}
+/* particles */
+.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.cta{position:relative}.cta .wrap,.cta h2,.cta p,.cta .btn{position:relative;z-index:3}
+/* silk wave: the paper colour flows down into the dark CTA */
+.silk{position:absolute;top:-1px;left:0;width:100%;height:90px;z-index:1;transform:scaleY(-1)}
+.silk path{fill:var(--paper)}
+/* blob behind the about photo */
+.blobwrap{position:relative}
+.blobwrap .blob{position:absolute;width:118%;left:-9%;top:-9%;z-index:0}
+.blobwrap .reveal{position:relative;z-index:1}
+/* kinetic words */
+.kt .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.kt .wi{display:inline-block}
+/* shop cards pop in */
+.fx .card.pop{opacity:0;transform:scale(.86) translateY(24px)}
+.fx .card.pop.in{opacity:1;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.reduce .card.pop{opacity:1;transform:none}
+/* sample photo watermark sits above the images */
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')</script>
 </head>
@@ -408,7 +436,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   <div class="wrap nav">
     <ul><li><a href="#shop">Shop</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#arrivals">Trending</a></li><li><a href="#about">About</a></li></ul>
     <a href="#top" class="brand">SOLENNE</a>
-    <div class="right"><button class="bagbtn" id="bagBtn" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><b id="bagCount">0</b></button></div>
+    <div class="right"><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ms">BM</button><button data-l="zh">中文</button></div><button class="bagbtn" id="bagBtn" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><b id="bagCount">0</b></button></div>
   </div>
   <div class="prog" id="prog"></div>
 </header>
@@ -423,6 +451,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   <div class="float ph f3" data-speed="-1.6" style="--tone:#c4d1c0"><img src="img/p3.jpg" alt="" onerror="this.classList.add('miss')"></div>
   <div class="float ph f4" data-speed="1.8" style="--tone:#d6bfa7"><img src="img/p7.jpg" alt="" onerror="this.classList.add('miss')"></div>
   <div class="window ph" id="window"><img src="img/hero.jpg" alt="Woman in a flowing linen dress walking in warm afternoon light" onerror="this.classList.add('miss')"><div class="shade" id="shade"></div></div>
+  <canvas class="fxc" id="threads" aria-hidden="true"></canvas>
   <div class="intro" id="intro"><p>New Season · Effortless modern wear</p><span class="cue"></span></div>
   <div class="copy" id="copy">
     <div class="eyebrow" style="color:#fff">The Linen Edit</div>
@@ -465,14 +494,14 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   <div class="track" id="track">
     <div class="arr-intro">
       <div class="eyebrow">Most loved</div>
-      <h2 class="disp">Trending<br>this week</h2>
+      <h2 class="disp" data-ms="Popular<br>minggu ini" data-zh="本周<br>热门">Trending<br>this week</h2>
       <p>The pieces everyone is adding to their bag. Tap any piece to choose your colour and size.</p>
       <div class="hint"><b></b>Keep scrolling</div>
     </div>
     <!-- products injected by script -->
     <div class="arr-end" id="arrEnd">
       <div class="eyebrow">Can't decide?</div>
-      <h3 class="disp">Ask us for<br>a styling tip</h3>
+      <h3 class="disp" data-ms="Minta kami<br>tip gaya" data-zh="问我们<br>要搭配建议">Ask us for<br>a styling tip</h3>
       <button class="btn dark ask-ai" type="button">Ask for a tip</button>
     </div>
   </div>
@@ -521,7 +550,7 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
 <!-- 6. ABOUT: scrubbed clip reveal -->
 <section class="about" id="about">
   <div class="wrap grid">
-    <div class="reveal ph" id="reveal"><img src="img/about.jpg" alt="Linen fabric being cut on a tailor's table" onerror="this.classList.add('miss')"><div class="mono">SOLENNE</div></div>
+    <div class="blobwrap"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path id="blobPath" fill="#e7d6c6"/></svg><div class="reveal ph" id="reveal"><img src="img/about.jpg" alt="Linen fabric being cut on a tailor's table" onerror="this.classList.add('miss')"><div class="mono">SOLENNE</div></div></div>
     <div>
       <div class="eyebrow rv">Our story</div>
       <h2 class="disp rv">Fewer pieces,<br><span class="ital">worn more often</span></h2>
@@ -538,7 +567,9 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
 
 <!-- 7. CTA -->
 <section class="cta">
-  <h2 class="disp" id="ctaH">Dress the moment</h2>
+  <svg class="silk" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path id="silkPath"/></svg>
+  <canvas class="fxc" id="sparkle" aria-hidden="true"></canvas>
+  <h2 class="disp kt" id="ctaH">Dress the moment</h2>
   <p>New pieces every season. Shop online, and ask our assistant about sizes or delivery any time.</p>
   <a href="#shop" class="btn">Shop now</a>
 </section>
@@ -693,8 +724,10 @@ html:not(.fx) .hero .intro,html:not(.fx) .hero .word{display:none}
   </form>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="fx-kit.js?v=3"></script>
+<script src="i18n.js?v=1"></script>
 <script>
 // ===== Store settings: change the WhatsApp number here =====
 const WA = '60146551155';
@@ -753,7 +786,7 @@ document.getElementById('madd').onclick = () => { const p = PRODUCTS[cur]; addTo
 const grid = document.getElementById('pgrid'), CATS = ['All', 'Dresses', 'Tops', 'Bottoms', 'Modest', 'Innerwear'];
 let fCat = 'All', fPrice = 'all', fSort = 'featured';
 grid.innerHTML = PRODUCTS.map(p => `
-  <article class="card rv" data-i="${p.id}" tabindex="0" aria-label="${p.n}, RM${p.p}">
+  <article class="card pop" data-i="${p.id}" tabindex="0" aria-label="${p.n}, RM${p.p}">
     <div class="ph" style="--tone:${p.tone}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" onerror="this.classList.add('miss')"><div class="mono" ${p.tone === '#2f2c29' ? 'style="color:rgba(255,255,255,.25)"' : ''}>${p.n.split(' ')[0]}</div><button class="add" data-add="${p.id}">Quick add</button></div>
     <div class="meta"><div><h3>${p.n}</h3><div class="dots">${p.cols.map(c => `<i style="background:${SWATCH[c] || '#ccc'}" title="${c}"></i>`).join('')}</div></div><div class="price">RM${p.p}</div></div>
   </article>`).join('') + '<p class="empty" id="empty" hidden>No pieces match these filters.</p>';
@@ -1141,5 +1174,43 @@ function reply(raw) {
   return { html: 'I can help with our pieces, sizes, delivery, payment, orders and returns. Could you tell me a bit more about what you need?' };
 }
 </script>
+<script>
+/* Added effects: thread particles in the hero, a morphing blob behind the about photo, a silk wave flowing into the
+   dark CTA, kinetic CTA headline, shop cards that pop in. Plus EN / BM / 中文 (dictionary in i18n.js). */
+(function () {
+  const $ = s => document.querySelector(s);
+  const I = MZFX.dictI18n({ key: 'solLang', dict: window.SOL_DICT, patterns: window.SOL_PATTERNS,
+    onChange: () => { if (MZFX.FX) MZFX.kinetic('#ctaH', { stagger: .08 }); setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 60); } });
+  I.refresh();
+  // particles: fine threads and sparkles drifting over the hero, gold sparkle in the CTA
+  MZFX.particles($('#threads'), { shape: 'petal', colors: ['rgba(214,191,167,.75)', 'rgba(207,195,217,.7)', 'rgba(255,255,255,.8)'], count: innerWidth < 640 ? 10 : 22, dir: 'float', size: [5, 10], speed: .35 });
+  MZFX.particles($('#sparkle'), { shape: 'spark', colors: ['#e8d6b5', '#cfc3d9', '#ffffff'], count: innerWidth < 640 ? 12 : 26, dir: 'float', size: [2, 4], speed: .3 });
+  MZFX.blob($('#blobPath'), { r: 78, amp: 12, speed: .007 });
+  if (!MZFX.FX) { $('#silkPath').setAttribute('d', MZFX.wavePath(1)); document.querySelectorAll('.card.pop').forEach(c => c.classList.add('in')); return; }
+  MZFX.liquid($('#silkPath'), '.cta', { amp: 34, waves: 2.5 });
+  MZFX.kinetic('#ctaH', { trigger: '.cta', start: 'top 70%', stagger: .08 });
+  // pop-in for the shop grid
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const c = e.target, k = [...c.parentNode.children].indexOf(c) % 3;
+    setTimeout(() => c.classList.add('in'), k * 90); io.unobserve(c); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.card.pop').forEach(c => io.observe(c));
+})();
+</script>
+<script>
+/* Midzone demo personaliser settings: open with ?d=<demo code> to show one prospect's details (see personalize.js) */
+window.MZ_DEMO = {
+  api: ["https://go.midzone.lifestyle/api/public/demo", "https://midzone-backoffice.pages.dev/api/public/demo"],
+  brands: ["SOLENNE"],
+  logoText: "header .brand",
+  logoTextStyle: "font-family:'Italiana',serif;font-size:clamp(16px,3.6vw,26px);letter-spacing:.12em;line-height:1.1;max-width:min(46vw,420px);display:inline-block;text-align:center",
+  barFixed: true,
+  langButtons: '.lang button[data-l="{l}"]',
+  // the big hero wordmark: first word of their name, split in two halves
+  onReady: function (D) {
+    var w = (D.name || '').split(/\s+/)[0].replace(/[^\p{L}\p{N}&']/gu, '').toUpperCase().slice(0, 10); if (w.length < 3) return;
+    var k = Math.ceil(w.length / 2); document.getElementById('w1').textContent = w.slice(0, k); document.getElementById('w2').textContent = w.slice(k);
+  }
+};
+</script>
+<script src="personalize.js?v=7"></script>
 </body>
 </html>
