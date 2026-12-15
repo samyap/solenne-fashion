@@ -46,14 +46,14 @@
   }
   function expired(unreachable) {
     if (unreachable && me) console.warn('Midzone demo: could not reach the demo details service. Check the go.midzone.lifestyle domain or the Access bypass for api/public.');
-    bar((unreachable && me ? 'Preview for Sam: the demo details service could not be reached, so the standard demo is shown. ' : 'This sample link has expired. You are viewing Midzone Lifestyle\'s standard demo. ') + '<a target="_blank" rel="noopener" href="https://wa.me/60146551155">WhatsApp Sam</a>');
+    bar((unreachable && me ? 'Preview for Sam: the demo details service could not be reached, so the standard demo is shown. ' : 'This sample link has expired. You are viewing Midzone Lifestyle\'s standard demo. ') + '<a target="_blank" rel="noopener" href="https://wa.me/601137500551">WhatsApp Sam</a>');
     done();
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
   function ready(D) {
-    var name = D.name, area = D.area || '', wa = D.wa || '60146551155';
+    var name = D.name, area = D.area || '', wa = D.wa || '601137500551';
     var L = { EN: 'en', BM: 'ms', CN: 'zh' }[D.lang] || 'en';
     // 0. Their language first (a language switch re-renders the page text)
     if (C.langButtons) { var lb = document.querySelector(C.langButtons.replace('{l}', L)); if (lb) lb.click(); }
